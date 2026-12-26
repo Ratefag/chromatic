@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#08070f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>library</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css?v=17">
+</head>
+<body>
+  <main id="stage">
+    <div id="device" aria-label="ModRetro Chromatic">
+      <div id="screen">
+        <canvas id="lcd" width="160" height="144" aria-label="Game screen"></canvas>
+        <div id="overlay">
+          <section id="library" class="view">
+            <header class="lib-head">
+              <div class="brand">CHROMATIC</div>
+              <div class="sub" id="lib-sub">official games</div>
+              <button id="lang-btn" class="lang-btn" type="button" aria-label="Language">EN</button>
+            </header>
+            <div id="game-list" class="game-list"></div>
+            <footer class="lib-foot">
+              <div class="hint lib-hint">touch the screen</div>
+            </footer>
+          </section>
+
+          <section id="status" class="view hidden">
+            <div id="status-title" class="status-title"></div>
+            <div id="status-bar"><i id="status-fill"></i></div>
+            <div id="status-text" class="status-text"></div>
+            <button id="status-back" class="pick-btn hidden" type="button">Back</button>
+          </section>
+
+          <section id="pausemenu" class="view hidden">
+            <div class="pm-title" id="pm-title">PAUSE</div>
+            <button id="pm-resume" class="pm-btn primary" type="button">Resume</button>
+            <button id="pm-library" class="pm-btn" type="button">Library</button>
+            <button id="pm-reset" class="pm-btn" type="button">Reset game</button>
+            <button id="pm-sound" class="pm-btn" type="button">Sound: on</button>
+          </section>
+        </div>
+        <div id="play-hint" class="hint">touch the screen</div>
+      </div>
+
+      <img id="skin" src="skin.webp?v=16" alt="" draggable="false">
+
+      <div id="controls" aria-hidden="true">
+        <div class="zone dpad-zone" data-zone="dpad"></div>
+        <div class="zone btn-zone zone-b" data-zone="b"></div>
+        <div class="zone btn-zone zone-a" data-zone="a"></div>
+        <div class="zone pill-zone zone-select" data-zone="select"></div>
+        <div class="zone pill-zone zone-start" data-zone="start"></div>
+
+        <div class="glow g-dpad g-up"></div>
+        <div class="glow g-dpad g-down"></div>
+        <div class="glow g-dpad g-left"></div>
+        <div class="glow g-dpad g-right"></div>
+        <div class="glow g-round g-b"></div>
+        <div class="glow g-round g-a"></div>
+        <div class="glow g-pill g-select"></div>
+        <div class="glow g-pill g-start"></div>
+      </div>
+      <button id="side-button" class="side-zone" type="button" aria-label="Back"></button>
+    </div>
+  </main>
+
+  <script type="module" src="app.js?v=19"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+face "Chromatic" {
+  meta {
+    owl: 18
+    description: "ModRetro Chromatic — эмулятор Game Boy и Game Boy Color внутри нарисованной приставки"
+    version: "1.0.0"
+    license: "MIT"
+    category: "games"
+  }
+
+  page: 0
+  statusBar: false
+  padding: 0
+  background: "#08070f"
+
+  Column {
+    padding: 0
+    Browser {
+      url: "https://ratefag.github.io/chromatic/?v=15"
+      js: true
+      weight: 1
+      fill: width
+    }
+    Spacer { height: screenInset }
+  }
+}

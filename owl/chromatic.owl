@@ -1,0 +1,59 @@
+app "Chromatic" {
+  meta {
+    owl: 18
+    description: "ModRetro Chromatic: эмулятор Game Boy Color внутри нарисованной приставки с сенсорным управлением"
+    version: "2.0.0"
+    license: "MIT"
+    category: "games"
+  }
+
+  title: "Chromatic"
+  statusBar: false
+  icon: """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+    <rect width="256" height="256" rx="56" fill="#141122"/>
+    <rect x="72" y="26" width="112" height="204" rx="26" fill="#211b3e" stroke="#c3abff" stroke-width="4"/>
+    <rect x="86" y="44" width="84" height="76" rx="8" fill="#080810" stroke="#39325f" stroke-width="3"/>
+    <rect x="95" y="53" width="66" height="58" rx="4" fill="#8df0c8" fill-opacity="0.12"/>
+    <rect x="102" y="64" width="22" height="6" fill="#8df0c8"/>
+    <rect x="102" y="75" width="42" height="6" fill="#c3abff"/>
+    <rect x="102" y="86" width="30" height="6" fill="#8df0c8" fill-opacity="0.7"/>
+    <path d="M117 142h22v16h24v22h-24v16h-22v-16h-24v-22h24z" fill="#c3abff"/>
+    <circle cx="178" cy="168" r="13" fill="#c3abff"/>
+    <circle cx="194" cy="140" r="13" fill="#8df0c8"/>
+    <rect x="98" y="204" width="26" height="9" rx="4.5" fill="#c3abff" transform="rotate(-18 111 208)"/>
+    <rect x="132" y="204" width="26" height="9" rx="4.5" fill="#c3abff" transform="rotate(18 145 208)"/>
+  </svg>"""
+
+  // Открытие Chromatic сразу показывает приставку (face на странице 0).
+  state opened = false
+  when !opened {
+    opened = true
+    launcher("page:0")
+    close()
+  }
+
+  Column {
+    fill: true
+    align: center
+    justify: center
+    padding: [24, 16]
+    gap: 16
+    Text { text: "CHROMATIC"; style: huge; color: "#f1edff" }
+    Text { text: "Эмулятор Game Boy Color внутри нарисованной приставки"; style: body; color: "#a7a0c8"; align: center }
+    Text {
+      text: "Открыть приставку"
+      color: "#161026"
+      background: "#c3abff"
+      padding: [18, 12]
+      radius: 14
+      bold: true
+      onTap: { launcher("page:0"); close() }
+    }
+    Text {
+      text: "Если приставка не открылась, добавьте страницу Chromatic в настройках страниц."
+      style: small
+      color: "#77709a"
+      align: center
+    }
+  }
+}
