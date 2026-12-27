@@ -560,11 +560,11 @@ body.touched .hint {
 
 .dl-head {
   flex: none;
-  margin-bottom: 2.4cqw;
+  margin-bottom: 2cqw;
 }
 
 .dl-title {
-  font-size: 5.2cqw;
+  font-size: 4.4cqw;
   line-height: 1.2;
   color: var(--ink);
   text-shadow: 0 0 3cqw rgba(255, 180, 84, 0.4);
@@ -575,7 +575,7 @@ body.touched .hint {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 1.8cqw;
+  gap: 1.5cqw;
   overflow-y: auto;
   overflow-x: hidden;
   padding-right: 1.2cqw;
@@ -598,10 +598,10 @@ body.touched .hint {
   flex: none;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.6cqw 2cqw;
+  gap: 0.4cqw 1.8cqw;
   align-items: center;
-  padding: 2.1cqw 2.6cqw;
-  border-radius: 2.2cqw;
+  padding: 1.8cqw 2.4cqw;
+  border-radius: 2cqw;
   background: var(--panel);
   border: 1px solid var(--edge);
   color: var(--ink);
@@ -617,22 +617,22 @@ body.touched .hint {
 
 .dl-link-title {
   grid-column: 1;
-  font-size: 3.2cqw;
+  font-size: 3cqw;
   line-height: 1.25;
   color: var(--mint);
 }
 
 .dl-link-desc {
   grid-column: 1;
-  font-size: 2.35cqw;
-  line-height: 1.4;
+  font-size: 2.15cqw;
+  line-height: 1.35;
   color: var(--dim);
 }
 
 .dl-link-arrow {
   grid-column: 2;
   grid-row: 1 / span 2;
-  font-size: 4cqw;
+  font-size: 3.6cqw;
   line-height: 1;
   color: var(--accent);
 }
@@ -642,8 +642,8 @@ body.touched .hint {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.8cqw;
-  padding-top: 2.4cqw;
+  gap: 1.4cqw;
+  padding-top: 2cqw;
 }
 
 .dl-hint {
