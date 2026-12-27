@@ -46,9 +46,7 @@
     <rect x="80" y="82" width="460" height="424" rx="33" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/>
     <path d="M88 76 Q310 66 532 76" fill="none" stroke="#82e6d5" stroke-opacity="0.20" stroke-width="4" stroke-linecap="round"/>
 
-    <!-- power LED + bezel wordmark -->
-    <circle cx="92" cy="512" r="12" fill="#ffb454" opacity="0.20"/>
-    <circle cx="92" cy="512" r="6" fill="#ffb454" stroke="#a4661f" stroke-width="2"/>
+    <!-- bezel wordmark -->
     <text x="312" y="518" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" letter-spacing="4" fill="#f6e7c8">PRISM POCKET</text>
 
     <!-- lower deck -->
