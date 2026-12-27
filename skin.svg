@@ -40,7 +40,6 @@
     <rect x="20" y="18" width="580" height="988" rx="76" fill="#021415" opacity="0.55"/>
     <rect x="18" y="14" width="584" height="992" rx="74" fill="url(#body)" stroke="#082e30" stroke-width="6"/>
     <path d="M76 24 Q310 10 544 24" fill="none" stroke="#a7f4e6" stroke-opacity="0.32" stroke-width="6" stroke-linecap="round"/>
-    <path d="M52 350 Q34 520 44 700" fill="none" stroke="#063b3e" stroke-opacity="0.28" stroke-width="10" stroke-linecap="round"/>
 
     <!-- screen bezel -->
     <rect x="62" y="64" width="496" height="476" rx="46" fill="url(#bezel)" stroke="#2d7c77" stroke-width="5"/>
