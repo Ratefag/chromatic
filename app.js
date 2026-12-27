@@ -1,4 +1,4 @@
-import { GbCore, Button, romKey } from './vendor/c-boy.js';
+import { GbCore, Button, romKey, romTitle } from './vendor/c-boy.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -15,28 +15,6 @@ const statusEl = $('status');
 const pauseEl = $('pausemenu');
 
 /* ------------------------------------------------------------------ */
-/* Official game catalog (developers.openai.com/modretro)              */
-/* ------------------------------------------------------------------ */
-
-const OFFICIAL_BASE = 'https://developers.openai.com';
-
-const CATALOG = [
-  { title: 'FlapGPT', file: 'flapgpt.gb', path: '/modretro/roms/flapgpt.gb' },
-  { title: 'Ash & Oath', file: 'ash-and-oath-campaign.gbc', path: '/modretro/roms/ash-and-oath-campaign.gbc' },
-  { title: 'Codex Land', file: 'codex-land-three-levels-preview-008.gbc', path: '/modretro/roms/codex-land-three-levels-preview-008.gbc' },
-  { title: 'Arc Pocket', file: 'arc-pocket-v2.gb', path: '/modretro/roms/arc-pocket-v2.gb' },
-  { title: "Seedy's Sweet Garden", file: 'sugar-crush-v2.gbc', path: '/modretro/roms/sugar-crush-v2.gbc' },
-  { title: 'Swarmfall', file: 'swarmfall.gbc', path: '/modretro/roms/swarmfall.gbc' },
-  { title: 'Hollow Descent', file: 'hollow-descent.gbc', path: '/modretro/roms/hollow-descent.gbc' },
-  { title: 'Cairn & Cinder', file: 'cairn-and-cinder.gbc', path: '/modretro/roms/cairn-and-cinder.gbc' },
-  { title: 'WhoadexWare', file: 'whoadexware-v1.1.0.gbc', path: '/modretro/roms/whoadexware-v1.1.0.gbc' },
-  { title: 'Fetch Frenzy', file: 'fetch-frenzy.gbc', path: '/modretro/roms/fetch-frenzy.gbc' },
-  { title: 'Pizza Dash', file: 'pizza-dash.gbc', path: '/modretro/roms/pizza-dash.gbc' },
-  { title: 'Cloudfall', file: 'cloudfall.gbc', path: '/modretro/roms/cloudfall.gbc' },
-  { title: 'Ember Escape', file: 'ember-escape.gbc', path: '/modretro/roms/ember-escape.gbc' },
-];
-
-/* ------------------------------------------------------------------ */
 /* Languages (English, French, Russian, German, Turkish)               */
 /* ------------------------------------------------------------------ */
 
@@ -46,7 +24,7 @@ const DEFAULT_LANG = 'en';
 const I18N = {
   en: {
     language: 'Language',
-    officialGames: 'official games',
+    myGames: 'your games',
     touchScreen: 'touch the screen',
     back: 'Back',
     pause: 'PAUSE',
@@ -55,20 +33,22 @@ const I18N = {
     resetGame: 'Reset game',
     soundOn: 'Sound: on',
     soundOff: 'Sound: off',
-    loadingRom: 'Loading ROM…',
-    downloading: 'Downloading…',
+    loadingGame: 'Loading game…',
     starting: 'Starting…',
     game: 'Game',
     gameScreen: 'Game screen',
-    romCorrupt: 'The ROM file is damaged or incomplete',
-    romDownloadFailed: 'Could not download the ROM',
-    romIncompatible: 'This ROM is not supported by Game Boy / Game Boy Color',
+    openGame: 'Open game',
+    emptyTitle: 'No games yet',
+    emptyHint: 'Open your own .gb or .gbc file to play',
+    remove: 'Remove',
+    localHint: 'your .gb / .gbc files',
+    fileDamaged: 'The game file is damaged or incomplete',
+    notSupported: 'This file is not a .gb or .gbc game',
     launchFailed: 'Could not start',
-    noConnection: 'No connection to developers.openai.com. Check your internet and try again.',
   },
   fr: {
     language: 'Langue',
-    officialGames: 'jeux officiels',
+    myGames: 'vos jeux',
     touchScreen: "touchez l'écran",
     back: 'Retour',
     pause: 'PAUSE',
@@ -77,20 +57,22 @@ const I18N = {
     resetGame: 'Réinitialiser',
     soundOn: 'Son : activé',
     soundOff: 'Son : désactivé',
-    loadingRom: 'Chargement de la ROM…',
-    downloading: 'Téléchargement…',
+    loadingGame: 'Chargement du jeu…',
     starting: 'Lancement…',
     game: 'Jeu',
     gameScreen: 'Écran de jeu',
-    romCorrupt: 'Le fichier ROM est corrompu ou incomplet',
-    romDownloadFailed: 'Impossible de télécharger la ROM',
-    romIncompatible: "Cette ROM n'est pas compatible avec Game Boy / Game Boy Color",
+    openGame: 'Ouvrir un jeu',
+    emptyTitle: 'Aucun jeu',
+    emptyHint: 'Ouvrez votre propre fichier .gb ou .gbc pour jouer',
+    remove: 'Supprimer',
+    localHint: 'vos fichiers .gb / .gbc',
+    fileDamaged: 'Le fichier de jeu est corrompu ou incomplet',
+    notSupported: "Ce fichier n'est pas un jeu .gb ou .gbc",
     launchFailed: 'Impossible de lancer',
-    noConnection: "Pas de connexion à developers.openai.com. Vérifiez votre connexion Internet et réessayez.",
   },
   ru: {
     language: 'Язык',
-    officialGames: 'официальные игры',
+    myGames: 'ваши игры',
     touchScreen: 'коснитесь экрана',
     back: 'Назад',
     pause: 'ПАУЗА',
@@ -99,20 +81,22 @@ const I18N = {
     resetGame: 'Сброс игры',
     soundOn: 'Звук: вкл',
     soundOff: 'Звук: выкл',
-    loadingRom: 'Загрузка ROM…',
-    downloading: 'Скачивание…',
+    loadingGame: 'Загрузка игры…',
     starting: 'Запуск…',
     game: 'Игра',
     gameScreen: 'Экран игры',
-    romCorrupt: 'Файл ROM повреждён или неполный',
-    romDownloadFailed: 'Не удалось скачать ROM',
-    romIncompatible: 'Этот ROM не подходит для Game Boy / Game Boy Color',
+    openGame: 'Открыть игру',
+    emptyTitle: 'Игр пока нет',
+    emptyHint: 'Откройте свой файл .gb или .gbc, чтобы играть',
+    remove: 'Убрать',
+    localHint: 'ваши файлы .gb / .gbc',
+    fileDamaged: 'Файл игры повреждён или неполный',
+    notSupported: 'Этот файл не является игрой .gb или .gbc',
     launchFailed: 'Не удалось запустить',
-    noConnection: 'Нет связи с developers.openai.com. Проверьте интернет и попробуйте ещё раз.',
   },
   de: {
     language: 'Sprache',
-    officialGames: 'offizielle Spiele',
+    myGames: 'deine Spiele',
     touchScreen: 'Bildschirm berühren',
     back: 'Zurück',
     pause: 'PAUSE',
@@ -121,20 +105,22 @@ const I18N = {
     resetGame: 'Spiel zurücksetzen',
     soundOn: 'Ton: an',
     soundOff: 'Ton: aus',
-    loadingRom: 'ROM wird geladen…',
-    downloading: 'Wird heruntergeladen…',
+    loadingGame: 'Spiel wird geladen…',
     starting: 'Startet…',
     game: 'Spiel',
     gameScreen: 'Spielbildschirm',
-    romCorrupt: 'Die ROM-Datei ist beschädigt oder unvollständig',
-    romDownloadFailed: 'ROM konnte nicht heruntergeladen werden',
-    romIncompatible: 'Diese ROM ist nicht mit Game Boy / Game Boy Color kompatibel',
+    openGame: 'Spiel öffnen',
+    emptyTitle: 'Noch keine Spiele',
+    emptyHint: 'Öffne deine eigene .gb- oder .gbc-Datei zum Spielen',
+    remove: 'Entfernen',
+    localHint: 'deine .gb- / .gbc-Dateien',
+    fileDamaged: 'Die Spieldatei ist beschädigt oder unvollständig',
+    notSupported: 'Diese Datei ist kein .gb- oder .gbc-Spiel',
     launchFailed: 'Start fehlgeschlagen',
-    noConnection: 'Keine Verbindung zu developers.openai.com. Prüfe deine Internetverbindung und versuche es erneut.',
   },
   tr: {
     language: 'Dil',
-    officialGames: 'resmi oyunlar',
+    myGames: 'oyunlarınız',
     touchScreen: 'ekrana dokunun',
     back: 'Geri',
     pause: 'DURAKLAT',
@@ -143,16 +129,18 @@ const I18N = {
     resetGame: 'Oyunu sıfırla',
     soundOn: 'Ses: açık',
     soundOff: 'Ses: kapalı',
-    loadingRom: 'ROM yükleniyor…',
-    downloading: 'İndiriliyor…',
+    loadingGame: 'Oyun yükleniyor…',
     starting: 'Başlatılıyor…',
     game: 'Oyun',
     gameScreen: 'Oyun ekranı',
-    romCorrupt: 'ROM dosyası bozuk veya eksik',
-    romDownloadFailed: 'ROM indirilemedi',
-    romIncompatible: 'Bu ROM Game Boy / Game Boy Color ile uyumlu değil',
+    openGame: 'Oyun aç',
+    emptyTitle: 'Henüz oyun yok',
+    emptyHint: 'Oynamak için kendi .gb veya .gbc dosyanızı açın',
+    remove: 'Kaldır',
+    localHint: '.gb / .gbc dosyalarınız',
+    fileDamaged: 'Oyun dosyası bozuk veya eksik',
+    notSupported: 'Bu dosya bir .gb veya .gbc oyunu değil',
     launchFailed: 'Başlatılamadı',
-    noConnection: 'developers.openai.com ile bağlantı kurulamadı. İnternetinizi kontrol edip tekrar deneyin.',
   },
 };
 
@@ -165,7 +153,7 @@ function detectLanguage() {
     /* ignore */
   }
   try {
-    const saved = localStorage.getItem('chromatic-lang');
+    const saved = localStorage.getItem('prism-pocket-lang');
     if (LANGUAGES.includes(saved)) return saved;
   } catch (err) {
     /* ignore */
@@ -196,9 +184,14 @@ function applyLanguage() {
   $('pm-title').textContent = currentTitle || t('pause');
   $('lcd').setAttribute('aria-label', t('gameScreen'));
   $('side-button').setAttribute('aria-label', t('back'));
-  document.querySelectorAll('.lib-hint, #play-hint').forEach((el) => {
-    el.textContent = t('touchScreen');
-  });
+  const playHint = $('play-hint');
+  if (playHint) playHint.textContent = t('touchScreen');
+  const libHint = $('lib-hint');
+  if (libHint) libHint.textContent = t('localHint');
+  const openBtn = $('open-btn');
+  if (openBtn) openBtn.textContent = t('openGame');
+  const fileInput = $('file-input');
+  if (fileInput) fileInput.setAttribute('aria-label', t('openGame'));
   const langBtn = $('lang-btn');
   if (langBtn) {
     langBtn.textContent = currentLang.toUpperCase();
@@ -211,7 +204,7 @@ function cycleLanguage() {
   const index = LANGUAGES.indexOf(currentLang);
   currentLang = LANGUAGES[(index + 1) % LANGUAGES.length];
   try {
-    localStorage.setItem('chromatic-lang', currentLang);
+    localStorage.setItem('prism-pocket-lang', currentLang);
   } catch (err) {
     /* ignore */
   }
@@ -226,6 +219,8 @@ function cycleLanguage() {
 let db = null;
 const memRoms = new Map();
 const memSaves = new Map();
+let library = [];
+let memLibrary = [];
 
 function openDatabase() {
   return new Promise((resolve, reject) => {
@@ -235,7 +230,7 @@ function openDatabase() {
     }
     let req;
     try {
-      req = indexedDB.open('chromatic-emulator', 1);
+      req = indexedDB.open('prism-pocket-emulator', 1);
     } catch (err) {
       reject(err);
       return;
@@ -244,6 +239,7 @@ function openDatabase() {
       const d = req.result;
       if (!d.objectStoreNames.contains('roms')) d.createObjectStore('roms');
       if (!d.objectStoreNames.contains('saves')) d.createObjectStore('saves');
+      if (!d.objectStoreNames.contains('meta')) d.createObjectStore('meta');
     };
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error || new Error('IndexedDB error'));
@@ -266,6 +262,17 @@ function idbPut(store, value, key) {
     if (!db) return reject(new Error('no db'));
     const tx = db.transaction(store, 'readwrite');
     tx.objectStore(store).put(value, key);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error);
+  });
+}
+
+function idbDelete(store, key) {
+  return new Promise((resolve, reject) => {
+    if (!db) return reject(new Error('no db'));
+    const tx = db.transaction(store, 'readwrite');
+    tx.objectStore(store).delete(key);
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
     tx.onabort = () => reject(tx.error);
@@ -313,6 +320,44 @@ async function putRomBytes(file, bytes) {
   }
 }
 
+async function persistLibrary() {
+  memLibrary = library.map((item) => ({ ...item }));
+  try {
+    if (db) await idbPut('meta', memLibrary, 'library');
+  } catch (err) {
+    console.warn('library save failed', err);
+  }
+}
+
+async function addToLibrary(entry) {
+  const existing = library.findIndex((item) => item.id === entry.id);
+  if (existing >= 0) {
+    library[existing] = { ...library[existing], ...entry, added: library[existing].added || entry.added };
+  } else {
+    library.push(entry);
+  }
+  await persistLibrary();
+}
+
+async function deleteFromLibrary(id) {
+  library = library.filter((item) => item.id !== id);
+  memRoms.delete(id);
+  try {
+    if (db) await idbDelete('roms', id);
+  } catch (err) {
+    console.warn('ROM delete failed', err);
+  }
+  if (lastPlayed && lastPlayed.id === id) {
+    lastPlayed = null;
+    try {
+      localStorage.removeItem('prism-pocket-last');
+    } catch (err) {
+      /* ignore */
+    }
+  }
+  await persistLibrary();
+}
+
 async function getSaveBytes(key) {
   if (!key) return null;
   try {
@@ -358,10 +403,10 @@ function writeJSON(key, value) {
   }
 }
 
-let lastPlayed = readJSON('chromatic-last', null);
+let lastPlayed = readJSON('prism-pocket-last', null);
 let muted = false;
 try {
-  muted = localStorage.getItem('chromatic-muted') === '1';
+  muted = localStorage.getItem('prism-pocket-muted') === '1';
 } catch (err) {
   muted = false;
 }
@@ -541,7 +586,6 @@ let lastDirtyCheck = 0;
 let currentFile = null;
 let currentTitle = '';
 let currentSaveKey = null;
-let cachedRoms = new Set();
 let currentView = null;
 let libraryIndex = 0;
 
@@ -817,7 +861,7 @@ const PAUSE_BUTTONS = ['pm-resume', 'pm-library', 'pm-reset', 'pm-sound'];
 let pauseIndex = 0;
 
 function updateLibrarySelection(scroll = false) {
-  const rows = libraryEl.querySelectorAll('.game-row');
+  const rows = libraryEl.querySelectorAll('.game-item');
   rows.forEach((row, i) => {
     const on = i === libraryIndex;
     row.classList.toggle('selected', on);
@@ -826,7 +870,8 @@ function updateLibrarySelection(scroll = false) {
 }
 
 function moveLibrarySelection(delta) {
-  const count = CATALOG.length;
+  const count = library.length;
+  if (!count) return;
   libraryIndex = (libraryIndex + delta + count) % count;
   updateLibrarySelection(true);
   haptic(5);
@@ -834,7 +879,11 @@ function moveLibrarySelection(delta) {
 
 function activateLibrarySelection() {
   haptic(8);
-  const item = CATALOG[libraryIndex];
+  if (!library.length) {
+    $('open-btn').click();
+    return;
+  }
+  const item = library[libraryIndex];
   if (item) playItem(item);
 }
 
@@ -898,6 +947,13 @@ function handleMenuButton(name, repeat = false) {
   return false;
 }
 
+let launcherHomeToken = 0;
+
+function requestLauncherHome() {
+  launcherHomeToken += 1;
+  document.title = 'go-home-' + launcherHomeToken;
+}
+
 function syncViewTitle() {
   const title = currentView === 'pausemenu' ? 'pause' : currentView || 'game';
   if (document.title !== title) document.title = title;
@@ -930,35 +986,62 @@ function updateSoundLabel() {
 function renderLibrary() {
   const list = $('game-list');
   list.replaceChildren();
-  for (const item of CATALOG) {
-    const gbc = item.file.toLowerCase().endsWith('.gbc');
-    const row = document.createElement('button');
-    row.type = 'button';
-    row.className = 'game-row' + (lastPlayed && lastPlayed.file === item.file ? ' active' : '');
 
-    const badge = document.createElement('span');
-    badge.className = 'badge ' + (gbc ? 'gbc' : 'gb');
-    badge.textContent = gbc ? 'GBC' : 'GB';
+  if (!library.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    const title = document.createElement('div');
+    title.className = 'empty-title';
+    title.textContent = t('emptyTitle');
+    const text = document.createElement('div');
+    text.className = 'empty-text';
+    text.textContent = t('emptyHint');
+    empty.append(title, text);
+    list.append(empty);
+  } else {
+    for (const item of library) {
+      const gbc = !!item.gbc;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'game-item' + (lastPlayed && lastPlayed.id === item.id ? ' active' : '');
 
-    const title = document.createElement('span');
-    title.className = 'g-title';
-    title.textContent = item.title;
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'game-row';
 
-    const cached = cachedRoms.has(item.file);
-    const act = document.createElement('span');
-    act.className = 'g-act' + (cached ? ' installed' : '');
-    act.textContent = cached ? '▶' : '↓';
+      const badge = document.createElement('span');
+      badge.className = 'badge ' + (gbc ? 'gbc' : 'gb');
+      badge.textContent = gbc ? 'GBC' : 'GB';
 
-    row.append(badge, title, act);
-    row.addEventListener('click', () => {
-      haptic(8);
-      audioOut.start().catch(() => {});
-      playItem(item);
-    });
-    list.append(row);
+      const title = document.createElement('span');
+      title.className = 'g-title';
+      title.textContent = item.title;
+
+      const act = document.createElement('span');
+      act.className = 'g-act';
+      act.textContent = '▶';
+
+      row.append(badge, title, act);
+      row.addEventListener('click', () => {
+        haptic(8);
+        audioOut.start().catch(() => {});
+        playItem(item);
+      });
+
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'g-del';
+      del.textContent = '×';
+      del.setAttribute('aria-label', t('remove') + ' ' + item.title);
+      del.addEventListener('click', () => removeGame(item));
+
+      wrapper.append(row, del);
+      list.append(wrapper);
+    }
   }
-  const installed = CATALOG.filter((i) => cachedRoms.has(i.file)).length;
-  $('lib-sub').textContent = t('officialGames') + ' · ' + installed + '/' + CATALOG.length;
+
+  const count = library.length;
+  if (libraryIndex >= count) libraryIndex = Math.max(0, count - 1);
+  $('lib-sub').textContent = t('myGames') + (count ? ' · ' + count : '');
   updateLibrarySelection();
 }
 
@@ -991,66 +1074,8 @@ function showError(title, message) {
 }
 
 /* ------------------------------------------------------------------ */
-/* ROM download & game loading                                         */
+/* Own game files & loading                                            */
 /* ------------------------------------------------------------------ */
-
-async function fetchRomFrom(url, onProgress, timeoutMs) {
-  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : 0;
-  try {
-    const res = await fetch(url, controller ? { signal: controller.signal } : undefined);
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const total = Number(res.headers.get('content-length')) || 0;
-    let bytes;
-    if (!res.body || typeof res.body.getReader !== 'function') {
-      bytes = new Uint8Array(await res.arrayBuffer());
-      if (onProgress) onProgress(1);
-    } else {
-      const reader = res.body.getReader();
-      const chunks = [];
-      let received = 0;
-      for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        chunks.push(value);
-        received += value.length;
-        if (total > 0 && onProgress) onProgress(Math.min(1, received / total));
-      }
-      bytes = new Uint8Array(received);
-      let offset = 0;
-      for (const chunk of chunks) {
-        bytes.set(chunk, offset);
-        offset += chunk.length;
-      }
-    }
-    if (bytes.length < 0x8000) throw new Error(t('romCorrupt'));
-    return bytes;
-  } finally {
-    if (timer) clearTimeout(timer);
-  }
-}
-
-async function downloadRom(item, onProgress) {
-  // The mirror lives on the same origin, so it also works where OpenAI's site
-  // is blocked or returns errors; the official URLs stay as a fallback.
-  const mirror = new URL('roms/' + encodeURIComponent(item.file), location.href).href;
-  const sources = [
-    { url: mirror, timeout: 20000 },
-    { url: OFFICIAL_BASE + item.path, timeout: 12000 },
-    { url: 'https://learn.chatgpt.com' + item.path, timeout: 12000 },
-  ];
-  let lastError = null;
-  for (const source of sources) {
-    try {
-      if (onProgress) onProgress(0);
-      return await fetchRomFrom(source.url, onProgress, source.timeout);
-    } catch (err) {
-      lastError = err;
-      console.warn('ROM source failed', source.url, err && err.message ? err.message : err);
-    }
-  }
-  throw lastError || new Error(t('romDownloadFailed'));
-}
 
 function safeRomKey(bytes) {
   try {
@@ -1060,7 +1085,17 @@ function safeRomKey(bytes) {
   }
 }
 
-async function loadGame(bytes, file, title) {
+function titleForFile(name, bytes) {
+  const base = String(name || '').replace(/\.[^.]+$/, '').trim();
+  if (base) return base;
+  try {
+    return romTitle(bytes) || t('game');
+  } catch (err) {
+    return t('game');
+  }
+}
+
+async function loadGame(bytes, id, title) {
   const c = await ensureCore();
   stopLoop();
   gameActive = false;
@@ -1070,7 +1105,7 @@ async function loadGame(bytes, file, title) {
   const key = safeRomKey(bytes);
   const save = key ? await getSaveBytes(key) : null;
   const ok = c.loadRom(bytes);
-  if (!ok) throw new Error(t('romIncompatible'));
+  if (!ok) throw new Error(t('notSupported'));
 
   if (save && save.length) {
     try {
@@ -1080,12 +1115,12 @@ async function loadGame(bytes, file, title) {
     }
   }
 
-  currentFile = file;
+  currentFile = id;
   currentTitle = title || t('game');
   currentSaveKey = key;
-  if (file) {
-    lastPlayed = { file, title: currentTitle };
-    writeJSON('chromatic-last', lastPlayed);
+  if (id) {
+    lastPlayed = { id, title: currentTitle };
+    writeJSON('prism-pocket-last', lastPlayed);
   }
 
   for (const name of BUTTON_NAMES) {
@@ -1112,28 +1147,94 @@ async function loadGame(bytes, file, title) {
 async function playItem(item) {
   if (busy) return;
   busy = true;
-  showStatus(item.title, t('loadingRom'), 0);
+  showStatus(item.title, t('loadingGame'), 0);
   try {
-    let bytes = await getRomBytes(item.file);
-    if (!bytes) {
-      updateStatus(0, t('downloading') + ' 0%');
-      bytes = await downloadRom(item, (p) => {
-        updateStatus(p, t('downloading') + ' ' + Math.round(p * 100) + '%');
-      });
-      await putRomBytes(item.file, bytes);
-      cachedRoms.add(item.file);
-    }
+    const bytes = await getRomBytes(item.id);
+    if (!bytes) throw new Error(t('fileDamaged'));
     updateStatus(1, t('starting'));
-    await loadGame(bytes, item.file, item.title);
+    await loadGame(bytes, item.id, item.title);
   } catch (err) {
     console.error(err);
-    const msg = /Failed to fetch|NetworkError|Load failed/i.test(String(err && err.message))
-      ? t('noConnection')
-      : String((err && err.message) || err);
-    showError(t('launchFailed'), msg);
+    showError(t('launchFailed'), String((err && err.message) || err));
   } finally {
     busy = false;
   }
+}
+
+async function importFiles(fileList) {
+  const files = Array.from(fileList || []);
+  if (!files.length || busy) return;
+  busy = true;
+  showStatus(t('openGame'), t('loadingGame'), 0);
+  const added = [];
+  let lastError = null;
+  try {
+    const c = await ensureCore();
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      updateStatus(files.length > 1 ? i / files.length : 0.1, titleForFile(file.name));
+      try {
+        const lower = String(file.name || '').toLowerCase();
+        if (!lower.endsWith('.gb') && !lower.endsWith('.gbc')) {
+          throw new Error(t('notSupported'));
+        }
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        if (bytes.length < 0x8000) throw new Error(t('fileDamaged'));
+        const id = safeRomKey(bytes);
+        if (!id) throw new Error(t('notSupported'));
+        let ok = false;
+        try {
+          ok = c.loadRom(bytes);
+        } catch (err) {
+          ok = false;
+        }
+        if (!ok) throw new Error(t('notSupported'));
+        const title = titleForFile(file.name, bytes);
+        const entry = {
+          id,
+          name: file.name || title,
+          title,
+          size: bytes.length,
+          gbc: lower.endsWith('.gbc'),
+          added: Date.now(),
+        };
+        await putRomBytes(id, bytes);
+        await addToLibrary(entry);
+        added.push(entry);
+      } catch (err) {
+        lastError = err;
+        console.warn('import failed', file && file.name, err);
+      }
+    }
+
+    if (!added.length) {
+      showError(t('launchFailed'), (lastError && lastError.message) || t('notSupported'));
+      return;
+    }
+
+    const first = library.find((item) => item.id === added[0].id) || added[0];
+    libraryIndex = Math.max(0, library.findIndex((item) => item.id === first.id));
+    if (added.length === 1) {
+      const bytes = await getRomBytes(first.id);
+      if (!bytes) throw new Error(t('fileDamaged'));
+      updateStatus(1, t('starting'));
+      await loadGame(bytes, first.id, first.title);
+    } else {
+      showLibrary();
+    }
+  } catch (err) {
+    console.error(err);
+    showError(t('launchFailed'), String((err && err.message) || err));
+  } finally {
+    busy = false;
+  }
+}
+
+async function removeGame(item) {
+  if (busy) return;
+  haptic(8);
+  await deleteFromLibrary(item.id);
+  renderLibrary();
 }
 
 /* ------------------------------------------------------------------ */
@@ -1187,7 +1288,10 @@ function handleBackButton() {
     }
     return false;
   }
-  if (currentView === 'library') return false;
+  if (currentView === 'library') {
+    requestLauncherHome();
+    return true;
+  }
   if (gameActive) {
     backToLibrary();
     return true;
@@ -1214,7 +1318,7 @@ function resetCurrentGame() {
 function toggleMute() {
   audioOut.setMuted(!audioOut.muted);
   try {
-    localStorage.setItem('chromatic-muted', audioOut.muted ? '1' : '0');
+    localStorage.setItem('prism-pocket-muted', audioOut.muted ? '1' : '0');
   } catch (err) {
     /* ignore */
   }
@@ -1266,6 +1370,56 @@ function bindUI() {
     cycleLanguage();
   });
 
+  const openBtn = $('open-btn');
+  const fileInput = $('file-input');
+  if (openBtn && fileInput) {
+    openBtn.addEventListener('pointerdown', () => haptic(8));
+    openBtn.addEventListener('click', () => {
+      haptic(6);
+      fileInput.value = '';
+      fileInput.click();
+    });
+    fileInput.addEventListener('change', () => {
+      const files = fileInput.files;
+      importFiles(files).finally(() => {
+        fileInput.value = '';
+      });
+    });
+  }
+
+  const hasFiles = (event) => {
+    const types = event.dataTransfer && event.dataTransfer.types;
+    return types && Array.from(types).includes('Files');
+  };
+  const clearDrop = () => libraryEl.classList.remove('dropping');
+  libraryEl.addEventListener('dragenter', (event) => {
+    if (currentView !== 'library' || !hasFiles(event)) return;
+    event.preventDefault();
+    libraryEl.classList.add('dropping');
+  });
+  libraryEl.addEventListener('dragover', (event) => {
+    if (currentView !== 'library' || !hasFiles(event)) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'copy';
+    libraryEl.classList.add('dropping');
+  });
+  libraryEl.addEventListener('dragleave', (event) => {
+    if (!libraryEl.contains(event.relatedTarget)) clearDrop();
+  });
+  libraryEl.addEventListener('drop', (event) => {
+    if (currentView !== 'library' || !hasFiles(event)) return;
+    event.preventDefault();
+    clearDrop();
+    importFiles(event.dataTransfer.files);
+  });
+  window.addEventListener('dragover', (event) => {
+    if (hasFiles(event)) event.preventDefault();
+  });
+  window.addEventListener('drop', (event) => {
+    if (hasFiles(event)) event.preventDefault();
+    clearDrop();
+  });
+
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       if (gameActive && !paused) {
@@ -1313,32 +1467,31 @@ async function init() {
 
   try {
     db = await openDatabase();
-    const keys = await idbKeys('roms');
-    cachedRoms = new Set(keys);
+    const keys = new Set(await idbKeys('roms'));
+    const saved = await idbGet('meta', 'library');
+    library = Array.isArray(saved)
+      ? saved.filter((item) => item && item.id && keys.has(item.id))
+      : [];
   } catch (err) {
     console.warn('IndexedDB unavailable, using memory storage', err);
     db = null;
+    library = Array.isArray(memLibrary)
+      ? memLibrary.filter((item) => item && item.id && memRoms.has(item.id))
+      : [];
   }
   renderLibrary();
 
-  const params = new URLSearchParams(location.search);
-  const wanted = params.get('game');
-  let target = null;
-  if (wanted) {
-    const item = CATALOG.find((i) => i.file === wanted || i.title === wanted);
-    target = item || { file: wanted, title: wanted.replace(/\.[^.]+$/, '') };
-  } else if (lastPlayed && lastPlayed.file) {
-    target = lastPlayed;
-  }
-
-  if (target && target.file) {
-    const bytes = await getRomBytes(target.file);
-    if (bytes) {
-      try {
-        await loadGame(bytes, target.file, target.title || target.file);
-        return;
-      } catch (err) {
-        console.warn('auto-resume failed', err);
+  if (lastPlayed && lastPlayed.id) {
+    const item = library.find((entry) => entry.id === lastPlayed.id);
+    if (item) {
+      const bytes = await getRomBytes(item.id);
+      if (bytes) {
+        try {
+          await loadGame(bytes, item.id, item.title);
+          return;
+        } catch (err) {
+          console.warn('auto-resume failed', err);
+        }
       }
     }
   }

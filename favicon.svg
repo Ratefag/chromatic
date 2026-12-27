@@ -1,14 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <rect width="256" height="256" rx="56" fill="#141122"/>
-  <rect x="72" y="26" width="112" height="204" rx="26" fill="#211b3e" stroke="#c3abff" stroke-width="4"/>
-  <rect x="86" y="44" width="84" height="76" rx="8" fill="#080810" stroke="#39325f" stroke-width="3"/>
-  <rect x="95" y="53" width="66" height="58" rx="4" fill="#8df0c8" fill-opacity="0.12"/>
-  <rect x="102" y="64" width="22" height="6" fill="#8df0c8"/>
-  <rect x="102" y="75" width="42" height="6" fill="#c3abff"/>
-  <rect x="102" y="86" width="30" height="6" fill="#8df0c8" fill-opacity="0.7"/>
-  <path d="M117 142h22v16h24v22h-24v16h-22v-16h-24v-22h24z" fill="#c3abff"/>
-  <circle cx="178" cy="168" r="13" fill="#c3abff"/>
-  <circle cx="194" cy="140" r="13" fill="#8df0c8"/>
-  <rect x="98" y="204" width="26" height="9" rx="4.5" fill="#c3abff" transform="rotate(-18 111 208)"/>
-  <rect x="132" y="204" width="26" height="9" rx="4.5" fill="#c3abff" transform="rotate(18 145 208)"/>
+  <rect width="256" height="256" rx="56" fill="#061417"/>
+  <rect x="66" y="16" width="124" height="222" rx="30" fill="#1d7f79" stroke="#5fd3c2" stroke-width="4"/>
+  <rect x="82" y="34" width="92" height="88" rx="14" fill="#0c2c32" stroke="#2d7c77" stroke-width="3"/>
+  <rect x="94" y="46" width="68" height="58" rx="6" fill="#041012"/>
+  <path d="M110 56 L124 80 H96 Z" fill="#f6e7c8"/>
+  <path d="M110 56 L116 80 H96 Z" fill="#ff9f6e"/>
+  <path d="M110 56 L124 80 H116 Z" fill="#73e0c4"/>
+  <path d="M130 132 h13 v14 h14 v13 h-14 v14 h-13 v-14 h-14 v-13 h14 z" fill="#fbf0d8"/>
+  <circle cx="136" cy="152" r="7" fill="#e56c48"/>
+  <circle cx="175" cy="143" r="16" fill="#e56c48" stroke="#9c3f24" stroke-width="3"/>
+  <circle cx="164" cy="170" r="16" fill="#dfa934" stroke="#9a6d19" stroke-width="3"/>
+  <rect x="88" y="197" width="30" height="11" rx="5.5" fill="#73e0c4" transform="rotate(-8 103 202)"/>
+  <rect x="128" y="197" width="30" height="11" rx="5.5" fill="#73e0c4" transform="rotate(-8 143 202)"/>
+  <rect x="184" y="76" width="14" height="30" rx="7" fill="#ffb454" stroke="#9c5a1f" stroke-width="2"/>
 </svg>

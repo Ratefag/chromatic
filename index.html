@@ -3,30 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#08070f">
+  <meta name="theme-color" content="#061417">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>library</title>
+  <title>Prism Pocket</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
   <main id="stage">
-    <div id="device" aria-label="ModRetro Chromatic">
+    <div id="device" aria-label="Prism Pocket">
       <div id="screen">
         <canvas id="lcd" width="160" height="144" aria-label="Game screen"></canvas>
         <div id="overlay">
           <section id="library" class="view">
             <header class="lib-head">
-              <div class="brand">CHROMATIC</div>
-              <div class="sub" id="lib-sub">official games</div>
+              <div class="brand">PRISM POCKET</div>
+              <div class="sub" id="lib-sub">your games</div>
               <button id="lang-btn" class="lang-btn" type="button" aria-label="Language">EN</button>
             </header>
             <div id="game-list" class="game-list"></div>
             <footer class="lib-foot">
-              <div class="hint lib-hint">touch the screen</div>
+              <button id="open-btn" class="pick-btn open-btn" type="button">Open game</button>
+              <div class="hint lib-hint" id="lib-hint">your .gb / .gbc files</div>
             </footer>
+            <div class="drop-overlay" aria-hidden="true">.gb / .gbc</div>
           </section>
 
           <section id="status" class="view hidden">
@@ -47,7 +49,7 @@
         <div id="play-hint" class="hint">touch the screen</div>
       </div>
 
-      <img id="skin" src="skin.webp?v=16" alt="" draggable="false">
+      <img id="skin" src="skin.webp?v=17" alt="" draggable="false">
 
       <div id="controls" aria-hidden="true">
         <div class="zone dpad-zone" data-zone="dpad"></div>
@@ -69,6 +71,7 @@
     </div>
   </main>
 
-  <script type="module" src="app.js?v=19"></script>
+  <input id="file-input" class="hidden" type="file" multiple aria-label="Open game">
+  <script type="module" src="app.js?v=22"></script>
 </body>
 </html>

@@ -1,0 +1,61 @@
+app "Prism Pocket" {
+  meta {
+    owl: 18
+    description: "Prism Pocket: эмулятор карманных цветных игр в нарисованной приставке с сенсорным управлением"
+    version: "2.0.0"
+    license: "MIT"
+    category: "games"
+  }
+
+  title: "Prism Pocket"
+  statusBar: false
+  icon: """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+    <rect width="256" height="256" rx="56" fill="#061417"/>
+    <rect x="66" y="16" width="124" height="222" rx="30" fill="#1d7f79" stroke="#5fd3c2" stroke-width="4"/>
+    <rect x="82" y="34" width="92" height="88" rx="14" fill="#0c2c32" stroke="#2d7c77" stroke-width="3"/>
+    <rect x="94" y="46" width="68" height="58" rx="6" fill="#041012"/>
+    <path d="M110 56 L124 80 H96 Z" fill="#f6e7c8"/>
+    <path d="M110 56 L116 80 H96 Z" fill="#ff9f6e"/>
+    <path d="M110 56 L124 80 H116 Z" fill="#73e0c4"/>
+    <path d="M130 132 h13 v14 h14 v13 h-14 v14 h-13 v-14 h-14 v-13 h14 z" fill="#fbf0d8"/>
+    <circle cx="136" cy="152" r="7" fill="#e56c48"/>
+    <circle cx="175" cy="143" r="16" fill="#e56c48" stroke="#9c3f24" stroke-width="3"/>
+    <circle cx="164" cy="170" r="16" fill="#dfa934" stroke="#9a6d19" stroke-width="3"/>
+    <rect x="88" y="197" width="30" height="11" rx="5.5" fill="#73e0c4" transform="rotate(-8 103 202)"/>
+    <rect x="128" y="197" width="30" height="11" rx="5.5" fill="#73e0c4" transform="rotate(-8 143 202)"/>
+    <rect x="184" y="76" width="14" height="30" rx="7" fill="#ffb454" stroke="#9c5a1f" stroke-width="2"/>
+  </svg>"""
+
+  // Открытие Prism Pocket сразу показывает приставку (face на странице 0).
+  state opened = false
+  when !opened {
+    opened = true
+    launcher("page:0")
+    close()
+  }
+
+  Column {
+    fill: true
+    align: center
+    justify: center
+    padding: [24, 16]
+    gap: 16
+    Text { text: "PRISM POCKET"; style: huge; color: "#f6ecd4" }
+    Text { text: "Эмулятор карманных цветных игр в нарисованной приставке"; style: body; color: "#9dc9c2"; align: center }
+    Text {
+      text: "Открыть приставку"
+      color: "#2a1806"
+      background: "#ffb454"
+      padding: [18, 12]
+      radius: 14
+      bold: true
+      onTap: { launcher("page:0"); close() }
+    }
+    Text {
+      text: "Если приставка не открылась, добавьте страницу Prism Pocket в настройках страниц."
+      style: small
+      color: "#5f908c"
+      align: center
+    }
+  }
+}

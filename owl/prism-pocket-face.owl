@@ -1,7 +1,7 @@
-face "Chromatic" {
+face "Prism Pocket" {
   meta {
     owl: 18
-    description: "ModRetro Chromatic — эмулятор Game Boy и Game Boy Color внутри нарисованной приставки"
+    description: "Prism Pocket — эмулятор карманных цветных игр в нарисованной приставке"
     version: "1.0.0"
     license: "MIT"
     category: "games"
@@ -10,12 +10,12 @@ face "Chromatic" {
   page: 0
   statusBar: false
   padding: 0
-  background: "#08070f"
+  background: "#061417"
 
   Column {
     padding: 0
     Browser {
-      url: "https://ratefag.github.io/chromatic/?v=15"
+      url: "https://ratefag.github.io/prism-pocket/?v=1"
       js: true
       weight: 1
       fill: width
