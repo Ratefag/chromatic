@@ -15,7 +15,19 @@
 - Мультитач: можно держать D-pad и одновременно жать A/B/Select/Start.
 - Боковая кнопка на корпусе работает как «Назад»: в игре выходит в библиотеку, в паузе возвращает в игру, на экране ошибки возвращает в библиотеку, а из библиотеки возвращает на домашний экран лаунчера.
 - Клавиатура: стрелки, `X`/`S` — A, `Z`/`A` — B, `Enter` — Start, `Backspace`/`Shift` — Select, `Esc` — пауза.
+- Вкладка «Скачать игры» в библиотеке: кликабельные ссылки на легальные бесплатные источники игр.
 - В библиотеке и меню паузы кнопки эмулятора тоже работают: D-pad выбирает пункт, A/Start подтверждает, B/Select возвращает/продолжает игру.
+
+## Где легально скачать игры
+
+Prism Pocket не содержит игр и не скачивает их сам: в библиотеку добавляются только свои файлы `.gb` и `.gbc`. Бесплатные игры можно легально взять у авторов и в каталогах homebrew:
+
+- [Homebrew Hub](https://hh.gbdev.io/) — каталог homebrew для Game Boy, Game Boy Color и GBA;
+- [itch.io — бесплатные Game Boy ROM](https://itch.io/games/free/tag-game-boy-rom) — страницы авторов, часто «name your own price»;
+- [PDRoms](https://pdroms.de/) — homebrew и public domain ROM'ы;
+- [Futurum Academy — бесплатный пробный урок](https://futurumacademy.com/free-trial-class/?utm_source=chatgpt&utm_medium=paid&utm_campaign=futurum_sg_trial&utm_content=ad_9db4158d63dc819f9042029750a57e12&%6Fppref=gAAAAABrMUPH1iJ0uEOVExo6zmyzJQsaDaD77z6wrUBcss_J4LztJVsMf48YVGUG1KR9Nyc0RcMBfQhmxjhlWBZhry-SXiS25zpUdi-oxe4kNFFC6ns9leUw&olref=gAAAAABrMUPH-RAAWUj_fyccWbAIio8TtSEHa1hL9TmVnPSZ_wTkkaBuN9OgkDlLxMV3hd0m8ko8kTRlHqTZL1U5DUr2gdtkdPEWrQGh-qBUAEnAUBFxyoTxwzapDqJRlY71ENfr5B-moDgLDIF8zag5xz0_gByXJQw).
+
+Коммерческие ROM'ы, «abandonware» и образы игр, которые правообладатель не разрешал распространять бесплатно, скачивать нельзя.
 
 ## Запуск локально
 

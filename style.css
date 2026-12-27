@@ -409,8 +409,34 @@ body.touched .hint {
   outline-offset: 0.8cqw;
 }
 
+.lib-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.8cqw;
+}
+
 .open-btn {
-  min-width: 34cqw;
+  min-width: 30cqw;
+}
+
+.get-btn {
+  padding: 2.5cqw 2.8cqw;
+  border-radius: 2cqw;
+  font-size: 2.8cqw;
+  line-height: 1;
+  color: var(--mint);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  box-shadow: 0 0.9cqw 0 #0a2426;
+  transition: transform 0.06s, box-shadow 0.06s, background 0.1s;
+}
+
+.get-btn:active {
+  transform: translateY(0.7cqw);
+  box-shadow: 0 0.2cqw 0 #0a2426;
+  background: var(--panel-2);
+  border-color: var(--mint);
 }
 
 .drop-overlay {
@@ -528,6 +554,104 @@ body.touched .hint {
 .pm-btn.selected {
   outline: 0.6cqw solid var(--mint);
   outline-offset: 0.6cqw;
+}
+
+/* ---------------- Where to get games ---------------- */
+
+.dl-head {
+  flex: none;
+  margin-bottom: 2.4cqw;
+}
+
+.dl-title {
+  font-size: 5.2cqw;
+  line-height: 1.2;
+  color: var(--ink);
+  text-shadow: 0 0 3cqw rgba(255, 180, 84, 0.4);
+}
+
+.dl-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8cqw;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 1.2cqw;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+.dl-list::-webkit-scrollbar {
+  width: 1.2cqw;
+}
+
+.dl-list::-webkit-scrollbar-thumb {
+  background: var(--edge);
+  border-radius: 2cqw;
+}
+
+.dl-link {
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.6cqw 2cqw;
+  align-items: center;
+  padding: 2.1cqw 2.6cqw;
+  border-radius: 2.2cqw;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: background 0.1s, border-color 0.1s;
+}
+
+.dl-link:active {
+  background: var(--panel-2);
+  border-color: var(--mint);
+}
+
+.dl-link-title {
+  grid-column: 1;
+  font-size: 3.2cqw;
+  line-height: 1.25;
+  color: var(--mint);
+}
+
+.dl-link-desc {
+  grid-column: 1;
+  font-size: 2.35cqw;
+  line-height: 1.4;
+  color: var(--dim);
+}
+
+.dl-link-arrow {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-size: 4cqw;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.dl-foot {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.8cqw;
+  padding-top: 2.4cqw;
+}
+
+.dl-hint {
+  font-size: 2.2cqw;
+}
+
+.back-btn {
+  min-width: 26cqw;
 }
 
 /* ---------------- Touch controls ---------------- */

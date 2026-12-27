@@ -48,6 +48,14 @@ const I18N = {
     fileDamaged: 'The game file is damaged or incomplete',
     notSupported: 'This file is not a .gb or .gbc game',
     launchFailed: 'Could not start',
+    getGames: 'Get games',
+    downloadsTitle: 'Where to get games',
+    downloadsSub: 'legal free homebrew and open-source games',
+    downloadsHint: 'tap a link to open it',
+    linkHomebrewHub: 'Homebrew archive for Game Boy and GBC',
+    linkItch: 'Free Game Boy games from their authors',
+    linkPdroms: 'Homebrew and public domain ROMs',
+    linkFuturum: 'Futurum Academy — free trial class',
   },
   fr: {
     language: 'Langue',
@@ -74,6 +82,14 @@ const I18N = {
     fileDamaged: 'Le fichier de jeu est corrompu ou incomplet',
     notSupported: "Ce fichier n'est pas un jeu .gb ou .gbc",
     launchFailed: 'Impossible de lancer',
+    getGames: 'Obtenir des jeux',
+    downloadsTitle: 'Où trouver des jeux',
+    downloadsSub: 'homebrew et jeux libres gratuits',
+    downloadsHint: 'touchez un lien pour l’ouvrir',
+    linkHomebrewHub: 'Archive homebrew pour Game Boy et GBC',
+    linkItch: 'Jeux Game Boy gratuits de leurs auteurs',
+    linkPdroms: 'ROMs homebrew et domaine public',
+    linkFuturum: 'Futurum Academy — cours d’essai gratuit',
   },
   ru: {
     language: 'Язык',
@@ -100,6 +116,14 @@ const I18N = {
     fileDamaged: 'Файл игры повреждён или неполный',
     notSupported: 'Этот файл не является игрой .gb или .gbc',
     launchFailed: 'Не удалось запустить',
+    getGames: 'Скачать игры',
+    downloadsTitle: 'Где скачать игры',
+    downloadsSub: 'бесплатные homebrew и открытые игры',
+    downloadsHint: 'нажмите на ссылку, чтобы открыть',
+    linkHomebrewHub: 'Каталог homebrew для Game Boy и GBC',
+    linkItch: 'Бесплатные игры для Game Boy от авторов',
+    linkPdroms: 'Homebrew и public domain ROM’ы',
+    linkFuturum: 'Futurum Academy — бесплатный пробный урок',
   },
   de: {
     language: 'Sprache',
@@ -126,6 +150,14 @@ const I18N = {
     fileDamaged: 'Die Spieldatei ist beschädigt oder unvollständig',
     notSupported: 'Diese Datei ist kein .gb- oder .gbc-Spiel',
     launchFailed: 'Start fehlgeschlagen',
+    getGames: 'Spiele holen',
+    downloadsTitle: 'Wo es Spiele gibt',
+    downloadsSub: 'kostenlose Homebrew- und Open-Source-Spiele',
+    downloadsHint: 'tippe auf einen Link, um ihn zu öffnen',
+    linkHomebrewHub: 'Homebrew-Archiv für Game Boy und GBC',
+    linkItch: 'Kostenlose Game-Boy-Spiele von ihren Autoren',
+    linkPdroms: 'Homebrew- und Public-Domain-ROMs',
+    linkFuturum: 'Futurum Academy — kostenlose Probestunde',
   },
   tr: {
     language: 'Dil',
@@ -152,8 +184,23 @@ const I18N = {
     fileDamaged: 'Oyun dosyası bozuk veya eksik',
     notSupported: 'Bu dosya bir .gb veya .gbc oyunu değil',
     launchFailed: 'Başlatılamadı',
+    getGames: 'Oyun indir',
+    downloadsTitle: 'Oyun nereden indirilir',
+    downloadsSub: 'ücretsiz homebrew ve açık kaynak oyunlar',
+    downloadsHint: 'açmak için bir bağlantıya dokunun',
+    linkHomebrewHub: 'Game Boy ve GBC için homebrew arşivi',
+    linkItch: 'Yazarlarından ücretsiz Game Boy oyunları',
+    linkPdroms: 'Homebrew ve kamu malı ROM’lar',
+    linkFuturum: 'Futurum Academy — ücretsiz deneme dersi',
   },
 };
+
+const GAME_LINKS = [
+  { title: 'Homebrew Hub', url: 'https://hh.gbdev.io/', desc: 'linkHomebrewHub' },
+  { title: 'itch.io', url: 'https://itch.io/games/free/tag-game-boy-rom', desc: 'linkItch' },
+  { title: 'PDRoms', url: 'https://pdroms.de/', desc: 'linkPdroms' },
+  { title: 'Futurum Academy', url: 'https://futurumacademy.com/free-trial-class/?utm_source=chatgpt&utm_medium=paid&utm_campaign=futurum_sg_trial&utm_content=ad_9db4158d63dc819f9042029750a57e12&%6Fppref=gAAAAABrMUPH1iJ0uEOVExo6zmyzJQsaDaD77z6wrUBcss_J4LztJVsMf48YVGUG1KR9Nyc0RcMBfQhmxjhlWBZhry-SXiS25zpUdi-oxe4kNFFC6ns9leUw&olref=gAAAAABrMUPH-RAAWUj_fyccWbAIio8TtSEHa1hL9TmVnPSZ_wTkkaBuN9OgkDlLxMV3hd0m8ko8kTRlHqTZL1U5DUr2gdtkdPEWrQGh-qBUAEnAUBFxyoTxwzapDqJRlY71ENfr5B-moDgLDIF8zag5xz0_gByXJQw', desc: 'linkFuturum' },
+];
 
 function detectLanguage() {
   try {
@@ -208,6 +255,17 @@ function applyLanguage() {
     langBtn.textContent = currentLang.toUpperCase();
     langBtn.setAttribute('aria-label', t('language'));
   }
+  const getBtn = $('get-btn');
+  if (getBtn) getBtn.textContent = t('getGames');
+  const dlTitle = $('dl-title');
+  if (dlTitle) dlTitle.textContent = t('downloadsTitle');
+  const dlSub = $('dl-sub');
+  if (dlSub) dlSub.textContent = t('downloadsSub');
+  const dlHint = $('dl-hint');
+  if (dlHint) dlHint.textContent = t('downloadsHint');
+  const dlBack = $('dl-back');
+  if (dlBack) dlBack.textContent = t('back');
+  if (typeof renderDownloads === 'function' && currentView === 'downloads') renderDownloads();
   updateSoundLabel();
 }
 
@@ -955,6 +1013,13 @@ function handleMenuButton(name, repeat = false) {
     }
     return true;
   }
+  if (currentView === 'downloads') {
+    if (!repeat && (name === 'b' || name === 'select')) {
+      haptic(8);
+      showLibrary();
+    }
+    return true;
+  }
   return false;
 }
 
@@ -980,7 +1045,7 @@ function showView(id) {
   currentView = id;
   syncViewTitle();
   overlayEl.classList.remove('hidden');
-  for (const view of ['library', 'status', 'pausemenu']) {
+  for (const view of ['library', 'status', 'pausemenu', 'downloads']) {
     $(view).classList.toggle('hidden', view !== id);
   }
   if (id === 'library') updateLibrarySelection(true);
@@ -1060,6 +1125,35 @@ function renderLibrary() {
   if (libraryIndex >= count) libraryIndex = Math.max(0, count - 1);
   $('lib-sub').textContent = t('myGames') + (count ? ' · ' + count : '');
   updateLibrarySelection();
+}
+
+function renderDownloads() {
+  const list = $('dl-list');
+  if (!list) return;
+  list.replaceChildren();
+  for (const link of GAME_LINKS) {
+    const a = document.createElement('a');
+    a.className = 'dl-link';
+    a.href = link.url;
+    a.rel = 'noopener noreferrer';
+    a.addEventListener('pointerdown', () => haptic(6));
+    const title = document.createElement('span');
+    title.className = 'dl-link-title';
+    title.textContent = link.title;
+    const desc = document.createElement('span');
+    desc.className = 'dl-link-desc';
+    desc.textContent = t(link.desc);
+    const arrow = document.createElement('span');
+    arrow.className = 'dl-link-arrow';
+    arrow.textContent = '↗';
+    a.append(title, desc, arrow);
+    list.append(a);
+  }
+}
+
+function showDownloads() {
+  renderDownloads();
+  showView('downloads');
 }
 
 function showLibrary() {
@@ -1367,6 +1461,10 @@ function handleBackButton() {
     }
     return false;
   }
+  if (currentView === 'downloads') {
+    showLibrary();
+    return true;
+  }
   if (currentView === 'library') {
     requestLauncherHome();
     return true;
@@ -1444,10 +1542,20 @@ function bindUI() {
 
   $('status-back').addEventListener('pointerdown', () => haptic(8));
   $('status-back').addEventListener('click', () => showLibrary());
+  $('dl-back').addEventListener('pointerdown', () => haptic(8));
+  $('dl-back').addEventListener('click', () => showLibrary());
   $('lang-btn').addEventListener('click', () => {
     haptic(6);
     cycleLanguage();
   });
+  const getBtn = $('get-btn');
+  if (getBtn) {
+    getBtn.addEventListener('pointerdown', () => haptic(8));
+    getBtn.addEventListener('click', () => {
+      haptic(6);
+      showDownloads();
+    });
+  }
 
   const openBtn = $('open-btn');
   const fileInput = $('file-input');

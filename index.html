@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Prism Pocket</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
   <main id="stage">
@@ -25,7 +25,10 @@
             </header>
             <div id="game-list" class="game-list"></div>
             <footer class="lib-foot">
-              <button id="open-btn" class="pick-btn open-btn" type="button">Open game</button>
+              <div class="lib-actions">
+                <button id="open-btn" class="pick-btn open-btn" type="button">Open game</button>
+                <button id="get-btn" class="get-btn" type="button">Get games</button>
+              </div>
               <div class="hint lib-hint" id="lib-hint">your .gb / .gbc files</div>
             </footer>
             <div class="drop-overlay" aria-hidden="true">.gb / .gbc</div>
@@ -44,6 +47,18 @@
             <button id="pm-library" class="pm-btn" type="button">Library</button>
             <button id="pm-reset" class="pm-btn" type="button">Reset game</button>
             <button id="pm-sound" class="pm-btn" type="button">Sound: on</button>
+          </section>
+
+          <section id="downloads" class="view hidden">
+            <header class="dl-head">
+              <div class="dl-title" id="dl-title">Where to get games</div>
+              <div class="sub" id="dl-sub">legal free homebrew and open-source games</div>
+            </header>
+            <div id="dl-list" class="dl-list"></div>
+            <footer class="dl-foot">
+              <div class="hint dl-hint" id="dl-hint">tap a link to open it</div>
+              <button id="dl-back" class="pick-btn back-btn" type="button">Back</button>
+            </footer>
           </section>
         </div>
         <div id="play-hint" class="hint">touch the screen</div>
@@ -72,6 +87,6 @@
   </main>
 
   <input id="file-input" class="hidden" type="file" multiple aria-label="Open game">
-  <script type="module" src="app.js?v=25"></script>
+  <script type="module" src="app.js?v=26"></script>
 </body>
 </html>

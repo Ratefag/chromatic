@@ -9,7 +9,7 @@ widget "Prism Pocket" {
   meta {
     owl: 18
     description: "Prism Pocket: эмулятор карманных цветных игр в нарисованной приставке с сенсорным управлением"
-    version: "2.4.0"
+    version: "2.5.0"
     license: "MIT"
     category: "games"
   }
@@ -25,6 +25,9 @@ widget "Prism Pocket" {
   on pageUrl {
     if contains(value, "pick=prism-") {
       run("setsid /root/.local/bin/prism-pocket-add </dev/null >/dev/null 2>&1 &")
+    } else if !contains(value, "ratefag.github.io/prism-pocket/") {
+      web("back")
+      url(value)
     }
   }
 
