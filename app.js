@@ -769,7 +769,6 @@ function haptic(ms = 8) {
   } catch (err) {
     /* ignore */
   }
-  if (!IN_WEBVIEW) return;
   try {
     hapticSeq += 1;
     const base = location.href.split('#')[0];
