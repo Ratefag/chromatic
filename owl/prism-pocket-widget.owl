@@ -9,25 +9,30 @@ widget "Prism Pocket" {
   meta {
     owl: 18
     description: "Prism Pocket: эмулятор карманных цветных игр в нарисованной приставке с сенсорным управлением"
-    version: "2.2.0"
+    version: "2.3.0"
     license: "MIT"
     category: "games"
   }
 
-  // Игра, добавленная через приложение «Prism Pocket: добавить игру»:
-  // зашифрованный файл на gist, ключ и имя лежат в import.json.
   source imp = file("~/.cache/prism-pocket/import.json") json
   let importUrl = imp == null ? "" : (imp.u ?? "")
   let importKey = imp == null ? "" : (imp.k ?? "")
   let importIv = imp == null ? "" : (imp.iv ?? "")
   let importName = imp == null ? "" : (imp.n ?? "")
 
-  // Встроенный Browser занимает весь виджет: тап по плитке передаёт касания странице.
-  // Боковую кнопку «Назад» рисует сама страница Prism Pocket.
+  state pageTitle = ""
+
+  on pageTitle {
+    if startsWith(value, "prism-pick-") {
+      run("setsid /root/.local/bin/prism-pocket-add </dev/null >/dev/null 2>&1 &")
+    }
+  }
+
   Box {
     Browser {
-      url: "https://ratefag.github.io/prism-pocket/?v=6&u=${enc(importUrl)}&k=${enc(importKey)}&iv=${enc(importIv)}&n=${enc(importName)}"
+      url: "https://ratefag.github.io/prism-pocket/?v=7&u=${enc(importUrl)}&k=${enc(importKey)}&iv=${enc(importIv)}&n=${enc(importName)}"
       js: true
+      onTitle: pageTitle = value
     }
   }
 }

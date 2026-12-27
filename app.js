@@ -43,10 +43,8 @@ const I18N = {
     emptyHint: 'Open your own .gb or .gbc file to play',
     remove: 'Remove',
     localHint: 'your .gb / .gbc files',
-    addTitle: 'Add a game',
-    addHelp: 'The widget cannot open the file picker. Swipe up on the home screen and open “Prism Pocket: добавить игру”, then choose your .gb or .gbc file — it will appear here and start by itself.',
-    webviewShort: 'Add games with “Prism Pocket: добавить игру” in the app drawer',
-    webviewHint: 'use “Prism Pocket: добавить игру” in the app drawer',
+    pickTitle: 'Choose a game',
+    pickMsg: 'Choose a .gb or .gbc file in the phone picker. If it did not open, go back and tap “Open game” again.',
     fileDamaged: 'The game file is damaged or incomplete',
     notSupported: 'This file is not a .gb or .gbc game',
     launchFailed: 'Could not start',
@@ -71,10 +69,8 @@ const I18N = {
     emptyHint: 'Ouvrez votre propre fichier .gb ou .gbc pour jouer',
     remove: 'Supprimer',
     localHint: 'vos fichiers .gb / .gbc',
-    addTitle: 'Ajouter un jeu',
-    addHelp: "Le widget ne peut pas ouvrir le sélecteur de fichiers. Balayez vers le haut sur l'écran d'accueil et ouvrez « Prism Pocket: добавить игру », puis choisissez votre fichier .gb ou .gbc — il apparaîtra ici et se lancera tout seul.",
-    webviewShort: "Ajoutez des jeux avec « Prism Pocket: добавить игру » dans le tiroir d'applications",
-    webviewHint: "utilisez « Prism Pocket: добавить игру » dans les applications",
+    pickTitle: 'Choisir un jeu',
+    pickMsg: "Choisissez un fichier .gb ou .gbc dans le sélecteur du téléphone. S'il ne s'est pas ouvert, revenez en arrière et touchez « Ouvrir un jeu » à nouveau.",
     fileDamaged: 'Le fichier de jeu est corrompu ou incomplet',
     notSupported: "Ce fichier n'est pas un jeu .gb ou .gbc",
     launchFailed: 'Impossible de lancer',
@@ -99,10 +95,8 @@ const I18N = {
     emptyHint: 'Откройте свой файл .gb или .gbc, чтобы играть',
     remove: 'Убрать',
     localHint: 'ваши файлы .gb / .gbc',
-    addTitle: 'Добавить игру',
-    addHelp: 'Виджет не может открыть выбор файлов. Смахните вверх по домашнему экрану и откройте приложение «Prism Pocket: добавить игру», затем выберите файл .gb или .gbc — игра сама появится здесь и запустится.',
-    webviewShort: 'Добавьте игру через «Prism Pocket: добавить игру» (смахните вверх)',
-    webviewHint: 'добавление — через «Prism Pocket: добавить игру»',
+    pickTitle: 'Выбор игры',
+    pickMsg: 'Выберите файл .gb или .gbc в проводнике телефона. Если окно не открылось, вернитесь назад и нажмите «Открыть игру» ещё раз.',
     fileDamaged: 'Файл игры повреждён или неполный',
     notSupported: 'Этот файл не является игрой .gb или .gbc',
     launchFailed: 'Не удалось запустить',
@@ -127,10 +121,8 @@ const I18N = {
     emptyHint: 'Öffne deine eigene .gb- oder .gbc-Datei zum Spielen',
     remove: 'Entfernen',
     localHint: 'deine .gb- / .gbc-Dateien',
-    addTitle: 'Spiel hinzufügen',
-    addHelp: 'Das Widget kann keine Dateiauswahl öffnen. Wische auf dem Startbildschirm nach oben und öffne „Prism Pocket: добавить игру“, wähle dann deine .gb- oder .gbc-Datei — sie erscheint hier und startet von selbst.',
-    webviewShort: 'Spiele mit „Prism Pocket: добавить игру“ in der App-Übersicht hinzufügen',
-    webviewHint: 'hinzufügen über „Prism Pocket: добавить игру“',
+    pickTitle: 'Spiel auswählen',
+    pickMsg: 'Wähle eine .gb- oder .gbc-Datei in der Dateiauswahl des Telefons. Wenn sie nicht geöffnet wurde, gehe zurück und tippe erneut auf „Spiel öffnen“.',
     fileDamaged: 'Die Spieldatei ist beschädigt oder unvollständig',
     notSupported: 'Diese Datei ist kein .gb- oder .gbc-Spiel',
     launchFailed: 'Start fehlgeschlagen',
@@ -155,10 +147,8 @@ const I18N = {
     emptyHint: 'Oynamak için kendi .gb veya .gbc dosyanızı açın',
     remove: 'Kaldır',
     localHint: '.gb / .gbc dosyalarınız',
-    addTitle: 'Oyun ekle',
-    addHelp: 'Widget dosya seçiciyi açamıyor. Ana ekranda yukarı kaydırıp “Prism Pocket: добавить игру” uygulamasını açın, ardından .gb veya .gbc dosyanızı seçin — oyun burada görünüp kendiliğinden başlayacak.',
-    webviewShort: 'Oyunları uygulama çekmecesindeki “Prism Pocket: добавить игру” ile ekleyin',
-    webviewHint: 'eklemek için “Prism Pocket: добавить игру” uygulamasını kullanın',
+    pickTitle: 'Oyun seç',
+    pickMsg: 'Telefonun dosya seçicisinden bir .gb veya .gbc dosyası seçin. Açılmadıysa geri dönüp “Oyun aç” düğmesine tekrar dokunun.',
     fileDamaged: 'Oyun dosyası bozuk veya eksik',
     notSupported: 'Bu dosya bir .gb veya .gbc oyunu değil',
     launchFailed: 'Başlatılamadı',
@@ -208,7 +198,7 @@ function applyLanguage() {
   const playHint = $('play-hint');
   if (playHint) playHint.textContent = t('touchScreen');
   const libHint = $('lib-hint');
-  if (libHint) libHint.textContent = IN_WEBVIEW ? t('webviewHint') : t('localHint');
+  if (libHint) libHint.textContent = t('localHint');
   const openBtn = $('open-btn');
   if (openBtn) openBtn.textContent = t('openGame');
   const fileInput = $('file-input');
@@ -975,6 +965,11 @@ function requestLauncherHome() {
   document.title = 'go-home-' + launcherHomeToken;
 }
 
+function requestLauncherPick() {
+  launcherHomeToken += 1;
+  document.title = 'prism-pick-' + Date.now() + '-' + launcherHomeToken + '-' + Math.random().toString(36).slice(2, 7);
+}
+
 function syncViewTitle() {
   const title = currentView === 'pausemenu' ? 'pause' : currentView || 'game';
   if (document.title !== title) document.title = title;
@@ -1016,7 +1011,7 @@ function renderLibrary() {
     title.textContent = t('emptyTitle');
     const text = document.createElement('div');
     text.className = 'empty-text';
-    text.textContent = IN_WEBVIEW ? t('webviewShort') : t('emptyHint');
+    text.textContent = t('emptyHint');
     empty.append(title, text);
     list.append(empty);
   } else {
@@ -1460,7 +1455,8 @@ function bindUI() {
     openBtn.addEventListener('click', () => {
       haptic(6);
       if (IN_WEBVIEW) {
-        showError(t('addTitle'), t('addHelp'));
+        showError(t('pickTitle'), t('pickMsg'));
+        requestLauncherPick();
         return;
       }
       fileInput.value = '';
