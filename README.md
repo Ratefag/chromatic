@@ -29,7 +29,7 @@ python3 -m http.server 8765
 ## Файлы
 
 - `index.html`, `style.css`, `app.js` — интерфейс, вёрстка и логика эмулятора.
-- `skin.webp` — нарисованный скин приставки Prism Pocket с прозрачным экраном (исходник 1240×2040).
+- `skin.webp` — нарисованный скин приставки Prism Pocket с прозрачным экраном (1240×2040); исходник — `skin.svg`.
 - `pressstart2p.ttf` — пиксельный шрифт Press Start 2P (SIL Open Font License).
 - `favicon.svg` — иконка.
 - `vendor/c-boy.js` — ядро эмуляции из `@c-boy-please/c-boy` 1.1.0 (GPL-2.0-only, см. `vendor/LICENSE.c-boy` и `vendor/THIRD_PARTY_NOTICES.c-boy`). В конец бандла добавлен экспорт `GbCore`, `romKey`, `romTitle`, чтобы использовать ядро со своим интерфейсом и управлением.
