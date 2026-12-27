@@ -21,7 +21,7 @@ face "Prism Pocket" {
   Column {
     padding: 0
     Browser {
-      url: "https://ratefag.github.io/prism-pocket/?v=5&u=${enc(importUrl)}&k=${enc(importKey)}&iv=${enc(importIv)}&n=${enc(importName)}"
+      url: "https://ratefag.github.io/prism-pocket/?v=6&u=${enc(importUrl)}&k=${enc(importKey)}&iv=${enc(importIv)}&n=${enc(importName)}"
       js: true
       weight: 1
       fill: width
