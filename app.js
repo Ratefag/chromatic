@@ -966,8 +966,9 @@ function requestLauncherHome() {
 }
 
 function requestLauncherPick() {
-  launcherHomeToken += 1;
-  document.title = 'prism-pick-' + Date.now() + '-' + launcherHomeToken + '-' + Math.random().toString(36).slice(2, 7);
+  const next = new URL(location.href);
+  next.searchParams.set('pick', 'prism-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7));
+  location.href = next.href;
 }
 
 function syncViewTitle() {
@@ -1563,6 +1564,17 @@ async function init() {
       : [];
   }
   renderLibrary();
+
+  let pickRequested = false;
+  try {
+    pickRequested = (new URLSearchParams(location.search).get('pick') || '').startsWith('prism-');
+  } catch (err) {
+    pickRequested = false;
+  }
+  if (pickRequested) {
+    showError(t('pickTitle'), t('pickMsg'));
+    return;
+  }
 
   try {
     if (await importFromQuery()) return;

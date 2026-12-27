@@ -4,6 +4,8 @@
 # widget reads the URL and key from import.json and the page decrypts it.
 set -u
 export HOME=/root
+LOG=/tmp/prism-pocket-add.log
+echo "$(date -Is) start args=$*" >> "$LOG" 2>/dev/null || true
 export PATH=/usr/local/bin:/usr/bin:/bin:/root/.local/bin
 
 STATE_DIR="$HOME/.cache/prism-pocket"
@@ -11,6 +13,7 @@ PICK_DIR="$HOME/Games/PrismPocket"
 mkdir -p "$STATE_DIR" "$PICK_DIR"
 
 notify() {
+  echo "$(date -Is) notify: $1" >> "$LOG" 2>/dev/null || true
   /usr/local/bin/omalauncher notify "Prism Pocket" "$1" >/dev/null 2>&1 || true
 }
 
