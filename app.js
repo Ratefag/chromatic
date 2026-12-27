@@ -760,11 +760,27 @@ function releaseAllInputs() {
   aggregateInput();
 }
 
+let hapticSeq = 0;
+
 function haptic(ms = 8) {
+  const kind = ms >= 11 ? 'strong' : ms <= 6 ? 'light' : 'medium';
   try {
-    if (navigator.vibrate) navigator.vibrate(ms);
+    if (navigator.vibrate) navigator.vibrate(Math.max(12, ms));
   } catch (err) {
     /* ignore */
+  }
+  if (!IN_WEBVIEW) return;
+  try {
+    hapticSeq += 1;
+    const base = location.href.split('#')[0];
+    history.replaceState(null, '', base + '#haptic-' + kind + '-' + hapticSeq);
+  } catch (err) {
+    try {
+      hapticSeq += 1;
+      location.hash = 'haptic-' + kind + '-' + hapticSeq;
+    } catch (err2) {
+      /* ignore */
+    }
   }
 }
 
