@@ -7,9 +7,9 @@ widget "Prism Pocket" {
   background: "#061417"
 
   meta {
-    owl: 18
+    owl: 23
     description: "Prism Pocket: эмулятор карманных цветных игр в нарисованной приставке с сенсорным управлением"
-    version: "2.5.2"
+    version: "2.5.3"
     license: "MIT"
     category: "games"
   }

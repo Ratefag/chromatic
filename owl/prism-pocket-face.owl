@@ -1,8 +1,8 @@
 face "Prism Pocket" {
   meta {
-    owl: 18
+    owl: 23
     description: "Prism Pocket — эмулятор карманных цветных игр в нарисованной приставке"
-    version: "1.4.2"
+    version: "1.4.3"
     license: "MIT"
     category: "games"
   }
