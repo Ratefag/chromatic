@@ -55,7 +55,7 @@ const I18N = {
     linkHomebrewHub: 'GB / GBC homebrew archive',
     linkItch: 'Free games from their authors',
     linkPdroms: 'Homebrew & public domain',
-    linkFuturum: 'Free trial class',
+    linkModretro: 'Official Codex games catalog',
   },
   fr: {
     language: 'Langue',
@@ -89,7 +89,7 @@ const I18N = {
     linkHomebrewHub: 'Archive homebrew GB / GBC',
     linkItch: 'Jeux gratuits des auteurs',
     linkPdroms: 'Homebrew & domaine public',
-    linkFuturum: 'Cours d’essai gratuit',
+    linkModretro: 'Catalogue officiel des jeux Codex',
   },
   ru: {
     language: 'Язык',
@@ -123,7 +123,7 @@ const I18N = {
     linkHomebrewHub: 'homebrew для GB и GBC',
     linkItch: 'Бесплатные игры авторов',
     linkPdroms: 'Homebrew и public domain',
-    linkFuturum: 'Бесплатный пробный урок',
+    linkModretro: 'Официальный каталог игр Codex',
   },
   de: {
     language: 'Sprache',
@@ -157,7 +157,7 @@ const I18N = {
     linkHomebrewHub: 'Homebrew-Archiv GB / GBC',
     linkItch: 'Kostenlose Spiele der Autoren',
     linkPdroms: 'Homebrew & Public Domain',
-    linkFuturum: 'Kostenlose Probestunde',
+    linkModretro: 'Offizieller Codex-Spielekatalog',
   },
   tr: {
     language: 'Dil',
@@ -191,7 +191,7 @@ const I18N = {
     linkHomebrewHub: 'GB / GBC homebrew arşivi',
     linkItch: 'Yazarların ücretsiz oyunları',
     linkPdroms: 'Homebrew ve kamu malı',
-    linkFuturum: 'Ücretsiz deneme dersi',
+    linkModretro: 'Resmî Codex oyun kataloğu',
   },
 };
 
@@ -199,7 +199,7 @@ const GAME_LINKS = [
   { title: 'Homebrew Hub', url: 'https://hh.gbdev.io/', desc: 'linkHomebrewHub' },
   { title: 'itch.io', url: 'https://itch.io/games/free/tag-game-boy-rom', desc: 'linkItch' },
   { title: 'PDRoms', url: 'https://pdroms.de/', desc: 'linkPdroms' },
-  { title: 'Futurum Academy', url: 'https://futurumacademy.com/free-trial-class/?utm_source=chatgpt&utm_medium=paid&utm_campaign=futurum_sg_trial&utm_content=ad_9db4158d63dc819f9042029750a57e12&%6Fppref=gAAAAABrMUPH1iJ0uEOVExo6zmyzJQsaDaD77z6wrUBcss_J4LztJVsMf48YVGUG1KR9Nyc0RcMBfQhmxjhlWBZhry-SXiS25zpUdi-oxe4kNFFC6ns9leUw&olref=gAAAAABrMUPH-RAAWUj_fyccWbAIio8TtSEHa1hL9TmVnPSZ_wTkkaBuN9OgkDlLxMV3hd0m8ko8kTRlHqTZL1U5DUr2gdtkdPEWrQGh-qBUAEnAUBFxyoTxwzapDqJRlY71ENfr5B-moDgLDIF8zag5xz0_gByXJQw', desc: 'linkFuturum' },
+  { title: 'ModRetro Chromatic', url: 'https://developers.openai.com/modretro', desc: 'linkModretro' },
 ];
 
 function detectLanguage() {

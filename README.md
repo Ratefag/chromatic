@@ -25,7 +25,7 @@ Prism Pocket не содержит игр и не скачивает их сам
 - [Homebrew Hub](https://hh.gbdev.io/) — каталог homebrew для Game Boy, Game Boy Color и GBA;
 - [itch.io — бесплатные Game Boy ROM](https://itch.io/games/free/tag-game-boy-rom) — страницы авторов, часто «name your own price»;
 - [PDRoms](https://pdroms.de/) — homebrew и public domain ROM'ы;
-- [Futurum Academy — бесплатный пробный урок](https://futurumacademy.com/free-trial-class/?utm_source=chatgpt&utm_medium=paid&utm_campaign=futurum_sg_trial&utm_content=ad_9db4158d63dc819f9042029750a57e12&%6Fppref=gAAAAABrMUPH1iJ0uEOVExo6zmyzJQsaDaD77z6wrUBcss_J4LztJVsMf48YVGUG1KR9Nyc0RcMBfQhmxjhlWBZhry-SXiS25zpUdi-oxe4kNFFC6ns9leUw&olref=gAAAAABrMUPH-RAAWUj_fyccWbAIio8TtSEHa1hL9TmVnPSZ_wTkkaBuN9OgkDlLxMV3hd0m8ko8kTRlHqTZL1U5DUr2gdtkdPEWrQGh-qBUAEnAUBFxyoTxwzapDqJRlY71ENfr5B-moDgLDIF8zag5xz0_gByXJQw).
+- [ModRetro Chromatic — официальный каталог игр Codex](https://developers.openai.com/modretro) — игры для ModRetro Chromatic: Codex Edition, которые можно запустить в браузере или скачать как ROM.
 
 Коммерческие ROM'ы, «abandonware» и образы игр, которые правообладатель не разрешал распространять бесплатно, скачивать нельзя.
 
