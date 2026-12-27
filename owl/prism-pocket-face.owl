@@ -2,7 +2,7 @@ face "Prism Pocket" {
   meta {
     owl: 18
     description: "Prism Pocket — эмулятор карманных цветных игр в нарисованной приставке"
-    version: "1.0.0"
+    version: "1.1.0"
     license: "MIT"
     category: "games"
   }
@@ -12,10 +12,16 @@ face "Prism Pocket" {
   padding: 0
   background: "#061417"
 
+  source imp = file("~/.cache/prism-pocket/import.json") json
+  let importUrl = imp == null ? "" : (imp.u ?? "")
+  let importKey = imp == null ? "" : (imp.k ?? "")
+  let importIv = imp == null ? "" : (imp.iv ?? "")
+  let importName = imp == null ? "" : (imp.n ?? "")
+
   Column {
     padding: 0
     Browser {
-      url: "https://ratefag.github.io/prism-pocket/?v=4"
+      url: "https://ratefag.github.io/prism-pocket/?v=5&u=${enc(importUrl)}&k=${enc(importKey)}&iv=${enc(importIv)}&n=${enc(importName)}"
       js: true
       weight: 1
       fill: width

@@ -1,0 +1,74 @@
+#!/bin/bash
+# Adds a .gb/.gbc file picked on Android to the Prism Pocket widget.
+# The file is encrypted and uploaded to an unlisted secret GitHub gist; the
+# widget reads the URL and key from import.json and the page decrypts it.
+set -u
+export HOME=/root
+export PATH=/usr/local/bin:/usr/bin:/bin:/root/.local/bin
+
+STATE_DIR=/root/.cache/prism-pocket
+PICK_DIR=/root/Games/PrismPocket
+mkdir -p "$STATE_DIR" "$PICK_DIR"
+
+notify() {
+  /usr/local/bin/omalauncher notify "Prism Pocket" "$1" >/dev/null 2>&1 || true
+}
+
+if [ "${1:-}" = "--import" ] && [ -n "${2:-}" ]; then
+  SRC="$2"
+else
+  OUT=$(/usr/local/bin/omalauncher pick "$PICK_DIR" 2>&1)
+  RC=$?
+  if [ $RC -ne 0 ]; then
+    notify "Файл не выбран"
+    exit 1
+  fi
+  SRC=$(printf '%s\n' "$OUT" | grep -iE '\.(gb|gbc)$' | tail -n 1)
+  if [ -z "$SRC" ] || [ ! -f "$SRC" ]; then
+    notify "Не удалось получить файл"
+    exit 1
+  fi
+fi
+
+BASE=$(basename "$SRC")
+case "$BASE" in
+  *.gb|*.GB|*.gbc|*.GBC) ;;
+  *) notify "Нужен файл .gb или .gbc"; exit 1 ;;
+esac
+
+SIZE=$(stat -c%s "$SRC")
+if [ "$SIZE" -lt 32768 ]; then
+  notify "Файл слишком маленький или повреждён"
+  exit 1
+fi
+
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+
+KEY=$(openssl rand -hex 32)
+IV=$(openssl rand -hex 16)
+if ! openssl enc -aes-256-cbc -K "$KEY" -iv "$IV" -in "$SRC" -out "$TMP/rom.enc"; then
+  notify "Ошибка шифрования"
+  exit 1
+fi
+base64 -w0 "$TMP/rom.enc" > "$TMP/game.b64"
+
+GIST_OUT=$(/usr/bin/gh gist create "$TMP/game.b64" --desc "prism-pocket-import" 2>&1)
+URL=$(printf '%s\n' "$GIST_OUT" | grep -oE 'https://gist\.github\.com/[^/]+/[0-9a-f]+' | tail -n 1)
+if [ -z "$URL" ]; then
+  notify "Не удалось загрузить игру"
+  exit 1
+fi
+GID=${URL##*/}
+RAW="https://gist.githubusercontent.com/Ratefag/$GID/raw/game.b64"
+
+python3 - "$RAW" "$KEY" "$IV" "$BASE" "$STATE_DIR/import.json.tmp" <<'PY'
+import json, sys
+raw, key, iv, name, out = sys.argv[1:]
+with open(out, "w") as f:
+    json.dump({"u": raw, "k": key, "iv": iv, "n": name}, f)
+PY
+mv "$STATE_DIR/import.json.tmp" "$STATE_DIR/import.json"
+
+TITLE=${BASE%.*}
+notify "Игра добавлена: $TITLE. Откройте страницу с Prism Pocket."

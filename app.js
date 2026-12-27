@@ -1,6 +1,7 @@
 import { GbCore, Button, romKey, romTitle } from './vendor/c-boy.js';
 
 const $ = (id) => document.getElementById(id);
+const IN_WEBVIEW = /;\s*wv\)/.test(navigator.userAgent || '');
 
 const stageEl = $('stage');
 const deviceEl = $('device');
@@ -42,6 +43,10 @@ const I18N = {
     emptyHint: 'Open your own .gb or .gbc file to play',
     remove: 'Remove',
     localHint: 'your .gb / .gbc files',
+    addTitle: 'Add a game',
+    addHelp: 'The widget cannot open the file picker. Swipe up on the home screen and open “Prism Pocket: добавить игру”, then choose your .gb or .gbc file — it will appear here and start by itself.',
+    webviewShort: 'Add games with “Prism Pocket: добавить игру” in the app drawer',
+    webviewHint: 'use “Prism Pocket: добавить игру” in the app drawer',
     fileDamaged: 'The game file is damaged or incomplete',
     notSupported: 'This file is not a .gb or .gbc game',
     launchFailed: 'Could not start',
@@ -66,6 +71,10 @@ const I18N = {
     emptyHint: 'Ouvrez votre propre fichier .gb ou .gbc pour jouer',
     remove: 'Supprimer',
     localHint: 'vos fichiers .gb / .gbc',
+    addTitle: 'Ajouter un jeu',
+    addHelp: "Le widget ne peut pas ouvrir le sélecteur de fichiers. Balayez vers le haut sur l'écran d'accueil et ouvrez « Prism Pocket: добавить игру », puis choisissez votre fichier .gb ou .gbc — il apparaîtra ici et se lancera tout seul.",
+    webviewShort: "Ajoutez des jeux avec « Prism Pocket: добавить игру » dans le tiroir d'applications",
+    webviewHint: "utilisez « Prism Pocket: добавить игру » dans les applications",
     fileDamaged: 'Le fichier de jeu est corrompu ou incomplet',
     notSupported: "Ce fichier n'est pas un jeu .gb ou .gbc",
     launchFailed: 'Impossible de lancer',
@@ -90,6 +99,10 @@ const I18N = {
     emptyHint: 'Откройте свой файл .gb или .gbc, чтобы играть',
     remove: 'Убрать',
     localHint: 'ваши файлы .gb / .gbc',
+    addTitle: 'Добавить игру',
+    addHelp: 'Виджет не может открыть выбор файлов. Смахните вверх по домашнему экрану и откройте приложение «Prism Pocket: добавить игру», затем выберите файл .gb или .gbc — игра сама появится здесь и запустится.',
+    webviewShort: 'Добавьте игру через «Prism Pocket: добавить игру» (смахните вверх)',
+    webviewHint: 'добавление — через «Prism Pocket: добавить игру»',
     fileDamaged: 'Файл игры повреждён или неполный',
     notSupported: 'Этот файл не является игрой .gb или .gbc',
     launchFailed: 'Не удалось запустить',
@@ -114,6 +127,10 @@ const I18N = {
     emptyHint: 'Öffne deine eigene .gb- oder .gbc-Datei zum Spielen',
     remove: 'Entfernen',
     localHint: 'deine .gb- / .gbc-Dateien',
+    addTitle: 'Spiel hinzufügen',
+    addHelp: 'Das Widget kann keine Dateiauswahl öffnen. Wische auf dem Startbildschirm nach oben und öffne „Prism Pocket: добавить игру“, wähle dann deine .gb- oder .gbc-Datei — sie erscheint hier und startet von selbst.',
+    webviewShort: 'Spiele mit „Prism Pocket: добавить игру“ in der App-Übersicht hinzufügen',
+    webviewHint: 'hinzufügen über „Prism Pocket: добавить игру“',
     fileDamaged: 'Die Spieldatei ist beschädigt oder unvollständig',
     notSupported: 'Diese Datei ist kein .gb- oder .gbc-Spiel',
     launchFailed: 'Start fehlgeschlagen',
@@ -138,6 +155,10 @@ const I18N = {
     emptyHint: 'Oynamak için kendi .gb veya .gbc dosyanızı açın',
     remove: 'Kaldır',
     localHint: '.gb / .gbc dosyalarınız',
+    addTitle: 'Oyun ekle',
+    addHelp: 'Widget dosya seçiciyi açamıyor. Ana ekranda yukarı kaydırıp “Prism Pocket: добавить игру” uygulamasını açın, ardından .gb veya .gbc dosyanızı seçin — oyun burada görünüp kendiliğinden başlayacak.',
+    webviewShort: 'Oyunları uygulama çekmecesindeki “Prism Pocket: добавить игру” ile ekleyin',
+    webviewHint: 'eklemek için “Prism Pocket: добавить игру” uygulamasını kullanın',
     fileDamaged: 'Oyun dosyası bozuk veya eksik',
     notSupported: 'Bu dosya bir .gb veya .gbc oyunu değil',
     launchFailed: 'Başlatılamadı',
@@ -187,7 +208,7 @@ function applyLanguage() {
   const playHint = $('play-hint');
   if (playHint) playHint.textContent = t('touchScreen');
   const libHint = $('lib-hint');
-  if (libHint) libHint.textContent = t('localHint');
+  if (libHint) libHint.textContent = IN_WEBVIEW ? t('webviewHint') : t('localHint');
   const openBtn = $('open-btn');
   if (openBtn) openBtn.textContent = t('openGame');
   const fileInput = $('file-input');
@@ -995,7 +1016,7 @@ function renderLibrary() {
     title.textContent = t('emptyTitle');
     const text = document.createElement('div');
     text.className = 'empty-text';
-    text.textContent = t('emptyHint');
+    text.textContent = IN_WEBVIEW ? t('webviewShort') : t('emptyHint');
     empty.append(title, text);
     list.append(empty);
   } else {
@@ -1095,6 +1116,92 @@ function titleForFile(name, bytes) {
   }
 }
 
+async function storeRom(c, name, bytes) {
+  const lower = String(name || '').toLowerCase();
+  if (!lower.endsWith('.gb') && !lower.endsWith('.gbc')) {
+    throw new Error(t('notSupported'));
+  }
+  if (bytes.length < 0x8000) throw new Error(t('fileDamaged'));
+  const id = safeRomKey(bytes);
+  if (!id) throw new Error(t('notSupported'));
+  let ok = false;
+  try {
+    ok = c.loadRom(bytes);
+  } catch (err) {
+    ok = false;
+  }
+  if (!ok) throw new Error(t('notSupported'));
+  const title = titleForFile(name, bytes);
+  const entry = {
+    id,
+    name: name || title,
+    title,
+    size: bytes.length,
+    gbc: lower.endsWith('.gbc'),
+    added: Date.now(),
+  };
+  await putRomBytes(id, bytes);
+  await addToLibrary(entry);
+  return entry;
+}
+
+function hexToBytes(hex) {
+  const clean = String(hex || '').trim();
+  if (!clean.length || clean.length % 2 || !/^[0-9a-f]+$/i.test(clean)) throw new Error('bad hex');
+  const out = new Uint8Array(clean.length / 2);
+  for (let i = 0; i < out.length; i++) out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+  return out;
+}
+
+async function importFromQuery() {
+  const params = new URLSearchParams(location.search);
+  const url = params.get('u');
+  const key = params.get('k');
+  const iv = params.get('iv');
+  const name = params.get('n') || 'game.gb';
+  if (!url || !key || !iv) return false;
+  let imported = [];
+  try {
+    imported = JSON.parse(localStorage.getItem('prism-imported') || '[]');
+  } catch (err) {
+    imported = [];
+  }
+  if (Array.isArray(imported) && imported.includes(url)) return false;
+  if (busy) return false;
+  busy = true;
+  showStatus(name, t('loadingGame'), 0.1);
+  try {
+    if (!crypto || !crypto.subtle) throw new Error('crypto unavailable');
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    updateStatus(0.45, name);
+    const b64 = (await res.text()).replace(/\s+/g, '');
+    const raw = Uint8Array.from(atob(b64), (ch) => ch.charCodeAt(0));
+    const cryptoKey = await crypto.subtle.importKey('raw', hexToBytes(key), { name: 'AES-CBC' }, false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-CBC', iv: hexToBytes(iv) }, cryptoKey, raw);
+    const bytes = new Uint8Array(plain);
+    const c = await ensureCore();
+    const entry = await storeRom(c, name, bytes);
+    const next = (Array.isArray(imported) ? imported : []).slice(-20);
+    next.push(url);
+    try {
+      localStorage.setItem('prism-imported', JSON.stringify(next));
+    } catch (err) {
+      /* ignore */
+    }
+    libraryIndex = Math.max(0, library.findIndex((item) => item.id === entry.id));
+    updateStatus(1, t('starting'));
+    await loadGame(bytes, entry.id, entry.title);
+    return true;
+  } catch (err) {
+    console.error('import from url failed', err);
+    showError(t('launchFailed'), String((err && err.message) || err));
+    return true;
+  } finally {
+    busy = false;
+  }
+}
+
 async function loadGame(bytes, id, title) {
   const c = await ensureCore();
   stopLoop();
@@ -1174,32 +1281,8 @@ async function importFiles(fileList) {
       const file = files[i];
       updateStatus(files.length > 1 ? i / files.length : 0.1, titleForFile(file.name));
       try {
-        const lower = String(file.name || '').toLowerCase();
-        if (!lower.endsWith('.gb') && !lower.endsWith('.gbc')) {
-          throw new Error(t('notSupported'));
-        }
         const bytes = new Uint8Array(await file.arrayBuffer());
-        if (bytes.length < 0x8000) throw new Error(t('fileDamaged'));
-        const id = safeRomKey(bytes);
-        if (!id) throw new Error(t('notSupported'));
-        let ok = false;
-        try {
-          ok = c.loadRom(bytes);
-        } catch (err) {
-          ok = false;
-        }
-        if (!ok) throw new Error(t('notSupported'));
-        const title = titleForFile(file.name, bytes);
-        const entry = {
-          id,
-          name: file.name || title,
-          title,
-          size: bytes.length,
-          gbc: lower.endsWith('.gbc'),
-          added: Date.now(),
-        };
-        await putRomBytes(id, bytes);
-        await addToLibrary(entry);
+        const entry = await storeRom(c, file.name, bytes);
         added.push(entry);
       } catch (err) {
         lastError = err;
@@ -1376,6 +1459,10 @@ function bindUI() {
     openBtn.addEventListener('pointerdown', () => haptic(8));
     openBtn.addEventListener('click', () => {
       haptic(6);
+      if (IN_WEBVIEW) {
+        showError(t('addTitle'), t('addHelp'));
+        return;
+      }
       fileInput.value = '';
       fileInput.click();
     });
@@ -1480,6 +1567,12 @@ async function init() {
       : [];
   }
   renderLibrary();
+
+  try {
+    if (await importFromQuery()) return;
+  } catch (err) {
+    console.warn('import query failed', err);
+  }
 
   if (lastPlayed && lastPlayed.id) {
     const item = library.find((entry) => entry.id === lastPlayed.id);

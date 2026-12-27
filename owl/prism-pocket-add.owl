@@ -1,0 +1,117 @@
+app "Prism Pocket: добавить игру" {
+  meta {
+    owl: 18
+    description: "Добавить свою игру .gb или .gbc в виджет Prism Pocket"
+    version: "1.0.0"
+    license: "MIT"
+    category: "games"
+  }
+
+  title: "Prism Pocket"
+  icon: """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+    <rect width="256" height="256" rx="56" fill="#061417"/>
+    <rect x="66" y="16" width="124" height="222" rx="30" fill="#1d7f79" stroke="#5fd3c2" stroke-width="4"/>
+    <rect x="82" y="34" width="92" height="88" rx="14" fill="#0c2c32" stroke="#2d7c77" stroke-width="3"/>
+    <rect x="94" y="46" width="68" height="58" rx="6" fill="#041012"/>
+    <path d="M110 56 L124 80 H96 Z" fill="#f6e7c8"/>
+    <path d="M110 56 L116 80 H96 Z" fill="#ff9f6e"/>
+    <path d="M110 56 L124 80 H116 Z" fill="#73e0c4"/>
+    <path d="M130 132 h13 v14 h14 v13 h-14 v14 h-13 v-14 h-14 v-13 h14 z" fill="#fbf0d8"/>
+    <circle cx="136" cy="152" r="7" fill="#e56c48"/>
+    <circle cx="175" cy="143" r="16" fill="#e56c48" stroke="#9c3f24" stroke-width="3"/>
+    <circle cx="164" cy="170" r="16" fill="#dfa934" stroke="#9a6d19" stroke-width="3"/>
+    <rect x="88" y="197" width="30" height="11" rx="5.5" fill="#73e0c4" transform="rotate(-8 103 202)"/>
+    <rect x="128" y="197" width="30" height="11" rx="5.5" fill="#73e0c4" transform="rotate(-8 143 202)"/>
+    <rect x="184" y="76" width="14" height="30" rx="7" fill="#ffb454" stroke="#9c5a1f" stroke-width="2"/>
+  </svg>"""
+
+  state asked = false
+
+  source imp = file("/root/.cache/prism-pocket/import.json") json
+  let last = imp == null ? "" : (imp.n ?? "")
+
+  Column {
+    scroll: true
+    padding: [18, 14]
+    gap: 16
+
+    Column {
+      gap: 8
+      padding: 16
+      background: "#0c2c32"
+      border: 1
+      borderColor: "#2d7c77"
+      radius: 18
+
+      Text { text: "PRISM POCKET"; style: huge; color: "#f6ecd4" }
+      Text { text: "Добавить игру в виджет"; style: body; color: "#9dc9c2" }
+      Text {
+        text: "Нажмите кнопку ниже и выберите файл игры .gb или .gbc в проводнике телефона. Игра появится в библиотеке виджета и запустится сама."
+        style: small
+        color: "#9dc9c2"
+        maxLines: 8
+      }
+    }
+
+    Column {
+      gap: 4
+      padding: [18, 16]
+      background: "#ffb454"
+      radius: 16
+      onTap: {
+        asked = true
+        run("setsid /root/.local/bin/prism-pocket-add </dev/null >/dev/null 2>&1 &")
+      }
+      Row {
+        align: center
+        gap: 12
+        Text { text: "＋"; fontSize: 26; bold: true; color: "#2a1806" }
+        Column {
+          gap: 2
+          weight: 1
+          Text { text: "Выбрать файл игры"; bold: true; fontSize: 18; color: "#2a1806" }
+          Text { text: ".gb или .gbc"; style: small; color: "#5c3a10" }
+        }
+      }
+    }
+
+    if asked {
+      Column {
+        gap: 4
+        padding: 14
+        background: "#103a3e"
+        border: 1
+        borderColor: "#2d7c77"
+        radius: 14
+        Text { text: "Выберите файл в открывшемся окне"; bold: true; color: "#f6ecd4" }
+        Text {
+          text: "Если окно не открылось, вернитесь сюда и нажмите кнопку ещё раз. После выбора подождите пару секунд — появится уведомление."
+          style: small
+          color: "#9dc9c2"
+          maxLines: 6
+        }
+      }
+    }
+
+    Column {
+      gap: 4
+      padding: 14
+      background: "#0c2c32"
+      radius: 14
+      Text { text: "Последняя добавленная игра"; style: small; color: "#5f908c" }
+      Text {
+        text: last == "" ? "пока нет" : last
+        bold: last != ""
+        color: last == "" ? "#9dc9c2" : "#f6ecd4"
+        maxLines: 2
+      }
+    }
+
+    Text {
+      text: "Виджет обновляется сам, как только игра загружена. Откройте домашний экран — игра запустится на приставке."
+      style: small
+      color: "#5f908c"
+      maxLines: 5
+    }
+  }
+}
