@@ -15,7 +15,7 @@ face "Prism Pocket" {
   Column {
     padding: 0
     Browser {
-      url: "https://ratefag.github.io/prism-pocket/?v=2"
+      url: "https://ratefag.github.io/prism-pocket/?v=3"
       js: true
       weight: 1
       fill: width
