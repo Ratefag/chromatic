@@ -34,6 +34,7 @@ python3 -m http.server 8765
 - `favicon.svg` — иконка.
 - `vendor/c-boy.js` — ядро эмуляции из `@c-boy-please/c-boy` 1.1.0 (GPL-2.0-only, см. `vendor/LICENSE.c-boy` и `vendor/THIRD_PARTY_NOTICES.c-boy`). В конец бандла добавлен экспорт `GbCore`, `romKey`, `romTitle`, чтобы использовать ядро со своим интерфейсом и управлением.
 - `owl/prism-pocket-face.owl` — face для omalauncher, открывающий страницу во весь экран.
+- `owl/prism-pocket-widget.owl` — виджет для домашнего экрана omalauncher со встроенным Browser на странице Prism Pocket.
 - `owl/prism-pocket.owl` — приложение для launcher, которое открывает этот face.
 
 ## Публикация

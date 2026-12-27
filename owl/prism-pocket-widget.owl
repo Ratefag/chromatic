@@ -1,0 +1,25 @@
+widget "Prism Pocket" {
+  page: 1
+  order: 1
+  size: 5x12
+  minSize: 3x4
+  padding: 0
+  background: "#061417"
+
+  meta {
+    owl: 18
+    description: "Prism Pocket: эмулятор карманных цветных игр в нарисованной приставке с сенсорным управлением"
+    version: "2.1.0"
+    license: "MIT"
+    category: "games"
+  }
+
+  // Встроенный Browser занимает весь виджет: тап по плитке передаёт касания странице.
+  // Боковую кнопку «Назад» рисует сама страница Prism Pocket.
+  Box {
+    Browser {
+      url: "https://ratefag.github.io/prism-pocket/?v=1"
+      js: true
+    }
+  }
+}
