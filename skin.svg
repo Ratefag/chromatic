@@ -50,7 +50,7 @@
     <text x="312" y="518" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-weight="700" font-size="18" letter-spacing="4" fill="#f6e7c8">PRISM POCKET</text>
 
     <!-- lower deck -->
-    <rect x="72" y="586" width="476" height="358" rx="42" fill="#ffffff" fill-opacity="0.045" stroke="#a7f4e6" stroke-opacity="0.11" stroke-width="2"/>
+    <rect x="24.4" y="550.2" width="571.2" height="429.6" rx="50.4" fill="#ffffff" fill-opacity="0.045" stroke="#a7f4e6" stroke-opacity="0.11" stroke-width="2"/>
 
     <!-- D-pad -->
     <g transform="translate(4 5)" opacity="0.30" fill="#031a1b">
