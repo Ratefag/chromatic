@@ -23,9 +23,17 @@ else
     notify "Файл не выбран"
     exit 1
   fi
-  SRC=$(printf '%s\n' "$OUT" | grep -iE '\.(gb|gbc)$' | tail -n 1)
+  SRC=$(printf '%s\n' "$OUT" | python3 -c 'import json, sys
+try:
+    items = json.load(sys.stdin)
+except Exception:
+    items = []
+if not isinstance(items, list):
+    items = []
+paths = [p for p in items if isinstance(p, str) and p.lower().endswith((".gb", ".gbc"))]
+print(paths[-1] if paths else "")')
   if [ -z "$SRC" ] || [ ! -f "$SRC" ]; then
-    notify "Не удалось получить файл"
+    notify "Не удалось получить файл .gb или .gbc"
     exit 1
   fi
 fi
