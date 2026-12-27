@@ -18,7 +18,7 @@ widget "Prism Pocket" {
   // Боковую кнопку «Назад» рисует сама страница Prism Pocket.
   Box {
     Browser {
-      url: "https://ratefag.github.io/prism-pocket/?v=3"
+      url: "https://ratefag.github.io/prism-pocket/?v=4"
       js: true
     }
   }
