@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Prism Pocket</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
   <main id="stage">
@@ -60,6 +60,18 @@
               <button id="dl-back" class="pick-btn back-btn" type="button">Back</button>
             </footer>
           </section>
+
+          <section id="included" class="view hidden">
+            <header class="dl-head">
+              <div class="dl-title" id="inc-title">Free games</div>
+              <div class="sub" id="inc-sub">open-source homebrew, free to play</div>
+            </header>
+            <div id="inc-list" class="dl-list"></div>
+            <footer class="dl-foot">
+              <div class="hint dl-hint" id="inc-hint">tap a game to add it and play</div>
+              <button id="inc-back" class="pick-btn back-btn" type="button">Back</button>
+            </footer>
+          </section>
         </div>
         <div id="play-hint" class="hint">touch the screen</div>
       </div>
@@ -87,6 +99,6 @@
   </main>
 
   <input id="file-input" class="hidden" type="file" multiple aria-label="Open game">
-  <script type="module" src="app.js?v=30"></script>
+  <script type="module" src="app.js?v=32"></script>
 </body>
 </html>

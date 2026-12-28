@@ -629,6 +629,17 @@ body.touched .hint {
   color: var(--dim);
 }
 
+.dl-link-lic {
+  grid-column: 1;
+  font-size: 1.75cqw;
+  line-height: 1.3;
+  color: var(--faint);
+}
+
+.inc-item .dl-link-arrow {
+  grid-row: 1 / span 3;
+}
+
 .dl-link-arrow {
   grid-column: 2;
   grid-row: 1 / span 2;

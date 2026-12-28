@@ -40,11 +40,19 @@ const I18N = {
     gameScreen: 'Game screen',
     openGame: 'Open game',
     emptyTitle: 'No games yet',
-    emptyHint: 'Open your own .gb or .gbc file to play',
+    emptyHint: 'Pick a free game below or open your own .gb / .gbc file',
     remove: 'Remove',
     localHint: 'your .gb / .gbc files',
-    pickTitle: 'Choose a game',
-    pickMsg: 'Choose a .gb or .gbc file in the phone picker. If it did not open, go back and tap “Open game” again.',
+    widgetHint: 'free games included',
+    freeTitle: 'Free games',
+    freeSub: 'open-source homebrew, free to play',
+    freeHint: 'tap a game to add it and play',
+    freeDescTobu: 'arcade platformer',
+    freeDescBig2Small: 'goofy number puzzle',
+    freeDescUcity: 'city-building sim',
+    freeDesc2048: 'sliding number puzzle',
+    includedLink: 'Free homebrew games included',
+    includedDesc: 'licensed free games, ready to play',
     fileDamaged: 'The game file is damaged or incomplete',
     notSupported: 'This file is not a .gb or .gbc game',
     launchFailed: 'Could not start',
@@ -74,11 +82,19 @@ const I18N = {
     gameScreen: 'Écran de jeu',
     openGame: 'Ouvrir un jeu',
     emptyTitle: 'Aucun jeu',
-    emptyHint: 'Ouvrez votre propre fichier .gb ou .gbc pour jouer',
+    emptyHint: 'Choisissez un jeu gratuit ci-dessous ou ouvrez votre propre fichier .gb / .gbc',
     remove: 'Supprimer',
     localHint: 'vos fichiers .gb / .gbc',
-    pickTitle: 'Choisir un jeu',
-    pickMsg: "Choisissez un fichier .gb ou .gbc dans le sélecteur du téléphone. S'il ne s'est pas ouvert, revenez en arrière et touchez « Ouvrir un jeu » à nouveau.",
+    widgetHint: 'jeux gratuits inclus',
+    freeTitle: 'Jeux gratuits',
+    freeSub: 'homebrew open source, gratuits et légaux',
+    freeHint: 'touchez un jeu pour l’ajouter et jouer',
+    freeDescTobu: 'plateforme arcade',
+    freeDescBig2Small: 'puzzle rigolo de chiffres',
+    freeDescUcity: 'simulation de ville',
+    freeDesc2048: 'puzzle de nombres coulissants',
+    includedLink: 'Jeux homebrew gratuits inclus',
+    includedDesc: 'jeux sous licence libre, prêts à jouer',
     fileDamaged: 'Le fichier de jeu est corrompu ou incomplet',
     notSupported: "Ce fichier n'est pas un jeu .gb ou .gbc",
     launchFailed: 'Impossible de lancer',
@@ -108,11 +124,19 @@ const I18N = {
     gameScreen: 'Экран игры',
     openGame: 'Открыть игру',
     emptyTitle: 'Игр пока нет',
-    emptyHint: 'Откройте свой файл .gb или .gbc, чтобы играть',
+    emptyHint: 'Выберите бесплатную игру ниже или откройте свой .gb / .gbc',
     remove: 'Убрать',
     localHint: 'ваши файлы .gb / .gbc',
-    pickTitle: 'Выбор игры',
-    pickMsg: 'Выберите файл .gb или .gbc в проводнике телефона. Если окно не открылось, вернитесь назад и нажмите «Открыть игру» ещё раз.',
+    widgetHint: 'бесплатные игры уже внутри',
+    freeTitle: 'Бесплатные игры',
+    freeSub: 'открытый homebrew, бесплатно и легально',
+    freeHint: 'нажмите на игру, чтобы добавить и запустить',
+    freeDescTobu: 'аркадный платформер',
+    freeDescBig2Small: 'весёлая головоломка с числами',
+    freeDescUcity: 'строительство города',
+    freeDesc2048: 'головоломка с плитками',
+    includedLink: 'Встроенные бесплатные игры',
+    includedDesc: 'игры с открытой лицензией, уже готовы к запуску',
     fileDamaged: 'Файл игры повреждён или неполный',
     notSupported: 'Этот файл не является игрой .gb или .gbc',
     launchFailed: 'Не удалось запустить',
@@ -142,11 +166,19 @@ const I18N = {
     gameScreen: 'Spielbildschirm',
     openGame: 'Spiel öffnen',
     emptyTitle: 'Noch keine Spiele',
-    emptyHint: 'Öffne deine eigene .gb- oder .gbc-Datei zum Spielen',
+    emptyHint: 'Wähle unten ein kostenloses Spiel oder öffne deine eigene .gb-/ .gbc-Datei',
     remove: 'Entfernen',
     localHint: 'deine .gb- / .gbc-Dateien',
-    pickTitle: 'Spiel auswählen',
-    pickMsg: 'Wähle eine .gb- oder .gbc-Datei in der Dateiauswahl des Telefons. Wenn sie nicht geöffnet wurde, gehe zurück und tippe erneut auf „Spiel öffnen“.',
+    widgetHint: 'kostenlose Spiele enthalten',
+    freeTitle: 'Kostenlose Spiele',
+    freeSub: 'Open-Source-Homebrew, frei spielbar',
+    freeHint: 'tippe auf ein Spiel, um es zu starten',
+    freeDescTobu: 'Arcade-Plattformer',
+    freeDescBig2Small: 'lustiges Zahlenrätsel',
+    freeDescUcity: 'Städtebau-Simulation',
+    freeDesc2048: 'Schiebe-Zahlenrätsel',
+    includedLink: 'Enthaltene kostenlose Homebrew-Spiele',
+    includedDesc: 'frei lizenzierte Spiele, sofort spielbar',
     fileDamaged: 'Die Spieldatei ist beschädigt oder unvollständig',
     notSupported: 'Diese Datei ist kein .gb- oder .gbc-Spiel',
     launchFailed: 'Start fehlgeschlagen',
@@ -176,11 +208,19 @@ const I18N = {
     gameScreen: 'Oyun ekranı',
     openGame: 'Oyun aç',
     emptyTitle: 'Henüz oyun yok',
-    emptyHint: 'Oynamak için kendi .gb veya .gbc dosyanızı açın',
+    emptyHint: 'Aşağıdan ücretsiz bir oyun seçin veya kendi .gb / .gbc dosyanızı açın',
     remove: 'Kaldır',
     localHint: '.gb / .gbc dosyalarınız',
-    pickTitle: 'Oyun seç',
-    pickMsg: 'Telefonun dosya seçicisinden bir .gb veya .gbc dosyası seçin. Açılmadıysa geri dönüp “Oyun aç” düğmesine tekrar dokunun.',
+    widgetHint: 'ücretsiz oyunlar dahil',
+    freeTitle: 'Ücretsiz oyunlar',
+    freeSub: 'açık kaynak homebrew, oynaması ücretsiz',
+    freeHint: 'eklemek ve oynamak için bir oyuna dokunun',
+    freeDescTobu: 'arcade platform oyunu',
+    freeDescBig2Small: 'eğlenceli sayı bulmacası',
+    freeDescUcity: 'şehir kurma simülasyonu',
+    freeDesc2048: 'kayan sayı bulmacası',
+    includedLink: 'Dahili ücretsiz homebrew oyunlar',
+    includedDesc: 'lisanslı ücretsiz oyunlar, hemen oynanabilir',
     fileDamaged: 'Oyun dosyası bozuk veya eksik',
     notSupported: 'Bu dosya bir .gb veya .gbc oyunu değil',
     launchFailed: 'Başlatılamadı',
@@ -201,6 +241,50 @@ const GAME_LINKS = [
   { title: 'PDRoms', url: 'https://pdroms.de/', desc: 'linkPdroms' },
   { title: 'ModRetro Chromatic', url: 'https://developers.openai.com/modretro', desc: 'linkModretro' },
 ];
+
+const INCLUDED_GAMES = [
+  {
+    key: 'tobu-tobu-girl',
+    title: 'Tobu Tobu Girl',
+    romName: 'Tobu Tobu Girl.gb',
+    file: 'games/tobu-tobu-girl.gb',
+    author: 'Tangram Games',
+    license: 'MIT / CC BY 4.0',
+    desc: 'freeDescTobu',
+    source: 'https://github.com/SimonLarsen/tobutobugirl',
+  },
+  {
+    key: 'big2small',
+    title: 'Big2Small',
+    romName: 'Big2Small.gb',
+    file: 'games/big2small.gb',
+    author: 'Matt Steele',
+    license: 'GPL-3.0+',
+    desc: 'freeDescBig2Small',
+    source: 'https://github.com/mdsteele/big2small',
+  },
+  {
+    key: 'ucity',
+    title: 'uCity',
+    romName: 'uCity.gbc',
+    file: 'games/ucity.gbc',
+    author: 'AntonioND',
+    license: 'GPL-3.0+ / CC BY-SA 4.0',
+    desc: 'freeDescUcity',
+    source: 'https://github.com/AntonioND/ucity',
+  },
+  {
+    key: '2048',
+    title: '2048',
+    romName: '2048.gb',
+    file: 'games/2048.gb',
+    author: 'Sanqui',
+    license: 'Zlib',
+    desc: 'freeDesc2048',
+    source: 'https://github.com/Sanqui/2048-gb',
+  },
+];
+const INCLUDED_SEED_VERSION = 1;
 
 function detectLanguage() {
   try {
@@ -245,7 +329,7 @@ function applyLanguage() {
   const playHint = $('play-hint');
   if (playHint) playHint.textContent = t('touchScreen');
   const libHint = $('lib-hint');
-  if (libHint) libHint.textContent = t('localHint');
+  if (libHint) libHint.textContent = IN_WEBVIEW ? t('widgetHint') : t('localHint');
   const openBtn = $('open-btn');
   if (openBtn) openBtn.textContent = t('openGame');
   const fileInput = $('file-input');
@@ -265,7 +349,16 @@ function applyLanguage() {
   if (dlHint) dlHint.textContent = t('downloadsHint');
   const dlBack = $('dl-back');
   if (dlBack) dlBack.textContent = t('back');
+  const incTitle = $('inc-title');
+  if (incTitle) incTitle.textContent = t('freeTitle');
+  const incSub = $('inc-sub');
+  if (incSub) incSub.textContent = t('freeSub');
+  const incHint = $('inc-hint');
+  if (incHint) incHint.textContent = t('freeHint');
+  const incBack = $('inc-back');
+  if (incBack) incBack.textContent = t('back');
   if (typeof renderDownloads === 'function' && currentView === 'downloads') renderDownloads();
+  if (typeof renderIncluded === 'function' && currentView === 'included') renderIncluded();
   updateSoundLabel();
 }
 
@@ -1028,7 +1121,7 @@ function handleMenuButton(name, repeat = false) {
     }
     return true;
   }
-  if (currentView === 'downloads') {
+  if (currentView === 'downloads' || currentView === 'included') {
     if (!repeat && (name === 'b' || name === 'select')) {
       haptic(8);
       showLibrary();
@@ -1045,12 +1138,6 @@ function requestLauncherHome() {
   document.title = 'go-home-' + launcherHomeToken;
 }
 
-function requestLauncherPick() {
-  const next = new URL(location.href);
-  next.searchParams.set('pick', 'prism-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7));
-  location.href = next.href;
-}
-
 function syncViewTitle() {
   const title = currentView === 'pausemenu' ? 'pause' : currentView || 'game';
   if (document.title !== title) document.title = title;
@@ -1060,7 +1147,7 @@ function showView(id) {
   currentView = id;
   syncViewTitle();
   overlayEl.classList.remove('hidden');
-  for (const view of ['library', 'status', 'pausemenu', 'downloads']) {
+  for (const view of ['library', 'status', 'pausemenu', 'downloads', 'included']) {
     $(view).classList.toggle('hidden', view !== id);
   }
   if (id === 'library') updateLibrarySelection(true);
@@ -1146,6 +1233,25 @@ function renderDownloads() {
   const list = $('dl-list');
   if (!list) return;
   list.replaceChildren();
+  const included = document.createElement('button');
+  included.type = 'button';
+  included.className = 'dl-link';
+  included.addEventListener('pointerdown', () => haptic(6));
+  included.addEventListener('click', () => {
+    haptic(8);
+    showIncluded();
+  });
+  const incTitle = document.createElement('span');
+  incTitle.className = 'dl-link-title';
+  incTitle.textContent = t('includedLink');
+  const incDesc = document.createElement('span');
+  incDesc.className = 'dl-link-desc';
+  incDesc.textContent = t('includedDesc');
+  const incArrow = document.createElement('span');
+  incArrow.className = 'dl-link-arrow';
+  incArrow.textContent = '▶';
+  included.append(incTitle, incDesc, incArrow);
+  list.append(included);
   for (const link of GAME_LINKS) {
     const a = document.createElement('a');
     a.className = 'dl-link';
@@ -1164,6 +1270,41 @@ function renderDownloads() {
     a.append(title, desc, arrow);
     list.append(a);
   }
+}
+
+function renderIncluded() {
+  const list = $('inc-list');
+  if (!list) return;
+  list.replaceChildren();
+  for (const game of INCLUDED_GAMES) {
+    const row = document.createElement('button');
+    row.type = 'button';
+    row.className = 'dl-link inc-item';
+    row.addEventListener('pointerdown', () => haptic(6));
+    row.addEventListener('click', () => {
+      haptic(8);
+      playIncludedGame(game);
+    });
+    const title = document.createElement('span');
+    title.className = 'dl-link-title';
+    title.textContent = game.title;
+    const desc = document.createElement('span');
+    desc.className = 'dl-link-desc';
+    desc.textContent = t(game.desc) + ' · ' + game.author;
+    const lic = document.createElement('span');
+    lic.className = 'dl-link-lic';
+    lic.textContent = game.license;
+    const arrow = document.createElement('span');
+    arrow.className = 'dl-link-arrow';
+    arrow.textContent = '▶';
+    row.append(title, desc, lic, arrow);
+    list.append(row);
+  }
+}
+
+function showIncluded() {
+  renderIncluded();
+  showView('included');
 }
 
 function showDownloads() {
@@ -1221,7 +1362,7 @@ function titleForFile(name, bytes) {
   }
 }
 
-async function storeRom(c, name, bytes) {
+async function storeRom(c, name, bytes, extra = {}) {
   const lower = String(name || '').toLowerCase();
   if (!lower.endsWith('.gb') && !lower.endsWith('.gbc')) {
     throw new Error(t('notSupported'));
@@ -1244,64 +1385,64 @@ async function storeRom(c, name, bytes) {
     size: bytes.length,
     gbc: lower.endsWith('.gbc'),
     added: Date.now(),
+    ...extra,
   };
   await putRomBytes(id, bytes);
   await addToLibrary(entry);
   return entry;
 }
 
-function hexToBytes(hex) {
-  const clean = String(hex || '').trim();
-  if (!clean.length || clean.length % 2 || !/^[0-9a-f]+$/i.test(clean)) throw new Error('bad hex');
-  const out = new Uint8Array(clean.length / 2);
-  for (let i = 0; i < out.length; i++) out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
-  return out;
+async function fetchIncludedBytes(game) {
+  const res = await fetch(game.file);
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return new Uint8Array(await res.arrayBuffer());
 }
 
-async function importFromQuery() {
-  const params = new URLSearchParams(location.search);
-  const url = params.get('u');
-  const key = params.get('k');
-  const iv = params.get('iv');
-  const name = params.get('n') || 'game.gb';
-  if (!url || !key || !iv) return false;
-  let imported = [];
-  try {
-    imported = JSON.parse(localStorage.getItem('prism-imported') || '[]');
-  } catch (err) {
-    imported = [];
-  }
-  if (Array.isArray(imported) && imported.includes(url)) return false;
-  if (busy) return false;
-  busy = true;
-  showStatus(name, t('loadingGame'), 0.1);
-  try {
-    if (!crypto || !crypto.subtle) throw new Error('crypto unavailable');
-    const res = await fetch(url, { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    updateStatus(0.45, name);
-    const b64 = (await res.text()).replace(/\s+/g, '');
-    const raw = Uint8Array.from(atob(b64), (ch) => ch.charCodeAt(0));
-    const cryptoKey = await crypto.subtle.importKey('raw', hexToBytes(key), { name: 'AES-CBC' }, false, ['decrypt']);
-    const plain = await crypto.subtle.decrypt({ name: 'AES-CBC', iv: hexToBytes(iv) }, cryptoKey, raw);
-    const bytes = new Uint8Array(plain);
-    const c = await ensureCore();
-    const entry = await storeRom(c, name, bytes);
-    const next = (Array.isArray(imported) ? imported : []).slice(-20);
-    next.push(url);
+async function seedIncludedGames() {
+  let current = 0;
+  let allOk = true;
+  for (const game of INCLUDED_GAMES) {
+    current += 1;
+    if (library.some((item) => item.included === game.key)) continue;
     try {
-      localStorage.setItem('prism-imported', JSON.stringify(next));
+      if (currentView === 'status') updateStatus(current / INCLUDED_GAMES.length, game.title);
+      const bytes = await fetchIncludedBytes(game);
+      const c = await ensureCore();
+      await storeRom(c, game.romName, bytes, { included: game.key });
+    } catch (err) {
+      allOk = false;
+      console.warn('included game fetch failed', game.key, err);
+    }
+  }
+  if (allOk) {
+    try {
+      localStorage.setItem('prism-pocket-included-seeded', String(INCLUDED_SEED_VERSION));
     } catch (err) {
       /* ignore */
     }
-    libraryIndex = Math.max(0, library.findIndex((item) => item.id === entry.id));
+  }
+}
+
+async function playIncludedGame(game) {
+  if (busy) return;
+  busy = true;
+  showStatus(game.title, t('loadingGame'), 0);
+  try {
+    let item = library.find((entry) => entry.included === game.key || entry.title === game.title);
+    let bytes = item ? await getRomBytes(item.id) : null;
+    if (!item || !bytes) {
+      updateStatus(0.25, game.title);
+      const c = await ensureCore();
+      bytes = await fetchIncludedBytes(game);
+      item = await storeRom(c, game.romName, bytes, { included: game.key });
+    }
     updateStatus(1, t('starting'));
-    await loadGame(bytes, entry.id, entry.title);
-    return true;
+    libraryIndex = Math.max(0, library.findIndex((entry) => entry.id === item.id));
+    renderLibrary();
+    await loadGame(bytes, item.id, item.title);
   } catch (err) {
-    console.error('import from url failed', err);
+    console.error('included game failed', game.key, err);
     showError(t('launchFailed'), String((err && err.message) || err));
-    return true;
   } finally {
     busy = false;
   }
@@ -1476,7 +1617,7 @@ function handleBackButton() {
     }
     return false;
   }
-  if (currentView === 'downloads') {
+  if (currentView === 'downloads' || currentView === 'included') {
     showLibrary();
     return true;
   }
@@ -1559,6 +1700,8 @@ function bindUI() {
   $('status-back').addEventListener('click', () => showLibrary());
   $('dl-back').addEventListener('pointerdown', () => haptic(8));
   $('dl-back').addEventListener('click', () => showLibrary());
+  $('inc-back').addEventListener('pointerdown', () => haptic(8));
+  $('inc-back').addEventListener('click', () => showLibrary());
   $('lang-btn').addEventListener('click', () => {
     haptic(6);
     cycleLanguage();
@@ -1579,8 +1722,7 @@ function bindUI() {
     openBtn.addEventListener('click', () => {
       haptic(6);
       if (IN_WEBVIEW) {
-        showError(t('pickTitle'), t('pickMsg'));
-        requestLauncherPick();
+        showIncluded();
         return;
       }
       fileInput.value = '';
@@ -1686,24 +1828,18 @@ async function init() {
       ? memLibrary.filter((item) => item && item.id && memRoms.has(item.id))
       : [];
   }
+
+  let seedVersion = 0;
+  try {
+    seedVersion = Number(localStorage.getItem('prism-pocket-included-seeded') || '0') || 0;
+  } catch (err) {
+    seedVersion = 0;
+  }
+  if (seedVersion < INCLUDED_SEED_VERSION) {
+    if (!library.length) showStatus(t('freeTitle'), t('loadingGame'), 0);
+    await seedIncludedGames();
+  }
   renderLibrary();
-
-  let pickRequested = false;
-  try {
-    pickRequested = (new URLSearchParams(location.search).get('pick') || '').startsWith('prism-');
-  } catch (err) {
-    pickRequested = false;
-  }
-  if (pickRequested) {
-    showError(t('pickTitle'), t('pickMsg'));
-    return;
-  }
-
-  try {
-    if (await importFromQuery()) return;
-  } catch (err) {
-    console.warn('import query failed', err);
-  }
 
   if (lastPlayed && lastPlayed.id) {
     const item = library.find((entry) => entry.id === lastPlayed.id);
